@@ -13,7 +13,191 @@
 <!-- UZBEK 1.1.0 PROD MAINTENANCE TEST &#8212; production API; ordinary users remain blocked while maintenance is ON. -->
 <!-- REVIEW8 from AUDIT7; local review candidate. VERSION 114: RELEASE 1.0.9C integrity fix &#8212; keeps Telegram moderation as screening, adds secure bridge/privacy/cache/ImageKit retry/deep-link handling -->
 
-<html lang="ru" data-uzr-theme="light"><head><link rel="preload" as="script" href="https://telegram.org/js/telegram-web-app.js"><style id="spacing152">@layer spacing152{:is(#c64Layer,#buyout99) .c64-line-item>div{min-width:0!important;overflow-wrap:anywhere!important}
+<html lang="ru" data-uzr-theme="light"><head><link rel="preload" as="script" href="https://telegram.org/js/telegram-web-app.js"><style id="chat-layout163">@layer chatLayout163{
+/* One visible viewport and one bottom inset for each of the chat surfaces. */
+#chats{
+ --chat-gap:var(--uzr-brand-gutter,16px);
+ --chat-bottom:var(--uzr-safe-b,0px);
+ --chat-room:calc(var(--uzc-vh,100dvh) - var(--uzc-inset-t,0px));
+ --uzc-dock-space:calc(104px + var(--chat-bottom));
+}
+#chats.is-admin{--uzc-dock-space:calc(88px + var(--chat-bottom))}
+#chats.is-keyboard{--chat-bottom:0px;--uzc-dock-space:12px}
+body:has(> #chats.active.is-keyboard) > #uzrMainNav25,
+#chats.is-keyboard #uzcAdminDock,#chats .uzc-compose-foot[hidden]{display:none!important}
+#chats:not(.is-thread){scroll-padding-bottom:var(--uzc-dock-space)!important;overscroll-behavior-y:contain!important}
+#chats:not(.is-thread) .uzc-header{
+ min-height:60px!important;grid-template-rows:44px!important;margin-bottom:0!important;
+ padding-block:8px!important;align-items:center!important}
+#chats .uzc-search input{font-size:16px!important;min-width:0!important}
+#chats .uzc-search{margin-bottom:10px!important}
+#chats .uzc-filters{margin-bottom:12px!important;scroll-padding-inline:var(--chat-gap)!important}
+#chats .uzc-filters button{min-height:36px!important}
+#chats .d26-chat-quick{gap:8px!important}
+#chats :is(#swBotEntry,#uzcSupport){min-height:60px!important;padding:8px 12px!important;gap:11px!important}
+#chats :is(#swBotEntry .sw-bot,#uzcSupport .uzc-avatar){flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important}
+#chats .d26-chat-quick :is(b,small){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#chats .d26-chat-quick :is(.sw-count,.uzc-unread){flex:none!important}
+#chats .d26-chat-label{margin:16px 0 2px!important;font-size:17px!important}
+#chats #uzcList:not(.recent163) :is(.d26-chat-quick,.d26-chat-label),
+#chats #uzcList.no-rows163 .d26-chat-label{display:none!important}
+#chats #uzcList:not(.recent163) .uzc-filters{margin-bottom:4px!important}
+#chats .uzc-row{grid-template-columns:46px minmax(0,1fr) auto!important;gap:12px!important;padding:10px 0!important}
+#chats .uzc-row>.uzc-avatar,#chats .uzc-item-photo{width:46px!important;min-width:46px!important;height:46px!important}
+#chats .uzc-item-photo>img{width:100%!important;height:100%!important;border-radius:14px!important}
+#chats .uzc-item-photo>.uzc-avatar{width:21px!important;min-width:21px!important;height:21px!important;font-size:9px!important;bottom:-3px!important;right:-3px!important}
+#chats .uzc-row-copy small{line-height:1.35!important;margin:1px 0 2px!important}
+#chats .uzc-row-copy b{font-size:15px!important}
+#chats .uzc-row-meta{padding-block:2px!important}
+#chats .uzc-row-meta time{font-size:11.5px!important;font-variant-numeric:tabular-nums!important}
+#chats #uzcListRows .uzc-empty{padding:24px 6px 8px!important;gap:6px!important;line-height:1.4!important}
+#chats #uzcListRows .uzc-empty>svg{margin:0 0 4px!important;padding:10px!important}
+#chats #uzcListRows .uzc-empty p{max-width:290px!important;text-wrap:balance!important}
+#chats.is-compact:not(.is-thread) .uzc-header{padding-block:4px!important;min-height:52px!important}
+#chats.is-compact .d26-chat-label{display:none!important}
+#chats.is-compact .d26-chat-quick{margin-bottom:5px!important;gap:6px!important}
+#chats.is-compact .uzc-filters{margin-bottom:8px!important}
+#chats.is-compact :is(#swBotEntry,#uzcSupport){min-height:54px!important;padding-block:6px!important}
+#chats.is-compact #uzcListRows .uzc-empty{padding-top:12px!important}
+#chats.is-compact #uzcListRows .uzc-empty>svg{display:none!important}
+#chats.is-short:not(.is-thread) #uzcList:has(#uzcSearchBox:not([hidden])) .uzc-admin-label{display:none!important}
+@media(max-width:359px){
+ #chats :is(#swBotEntry,#uzcSupport){gap:8px!important;padding-inline:10px!important}
+ #chats :is(#swBotEntry,#uzcSupport):has(>:is(.sw-count,.uzc-unread):not([hidden]))>svg{display:none!important}
+ #chats .uzc-row{gap:10px!important}
+}
+/* A fixed header, the optional item, and the composer surround a single scrollable log. */
+#chats.is-thread .uzc-header{padding:8px var(--chat-gap)!important;min-height:60px!important;gap:10px!important}
+#chats.is-thread #uzcHeaderAvatar{margin:0!important;flex:none!important}
+#chats.is-thread #c3More{width:40px!important;height:40px!important;min-width:40px!important}
+#chats.is-thread #uzcHeaderCaption:empty{display:none!important}
+#chats.is-thread .uzc-header-copy{gap:2px!important}
+#chats.is-thread #uzcTitle{font-size:16px!important;line-height:1.2!important}
+#chats.is-thread #uzcHeaderCaption{margin:0!important;line-height:1.3!important}
+#chats.is-thread #uzcError{margin:6px var(--chat-gap) 0!important;padding:8px 12px!important;max-height:clamp(36px,14vh,76px)!important;overflow:auto!important}
+#chats .uzc-thread{min-width:0!important}
+#chats .uzc-context{padding:8px var(--chat-gap) 2px!important}
+#chats #uzcProductCard .uzc-product{border-radius:18px!important}
+#chats #uzcProductCard .uzc-product-main{min-width:0!important;padding:7px 10px 7px 7px!important}
+#chats #uzcProductCard .uzc-product-img{width:42px!important;min-width:42px!important;height:42px!important;border-radius:12px!important}
+#chats #uzcProductCard .uzc-product-img>img{border-radius:inherit!important}
+#chats .uzc-product-copy{line-height:1.25!important}
+#chats .uzc-product-copy strong{overflow-wrap:anywhere!important}
+#chats .c3-order-context{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important}
+#chats .c3-order-context .uzc-product-main{gap:8px!important;padding-right:2px!important}
+#chats .c3-order-context .uzc-product-copy small{display:none!important}
+#chats .c3-order-context .uzc-open-details{grid-area:1 / 2!important;justify-content:center!important;max-width:110px!important;padding:0 10px 0 4px!important;font-size:12px!important;color:#293dea!important;text-align:center!important;line-height:1.25!important}
+#chats .c3-order-context .uzc-open-details svg{display:none!important}
+#chats .c3-order-context .c3-payment{grid-column:1/-1!important;gap:6px!important;padding:7px 10px!important;margin:0 7px 7px!important;line-height:1.3!important}
+#chats .c3-order-context .c3-payment span{min-width:0!important;overflow-wrap:anywhere!important}
+#chats .c3-payment strong{display:inline-block!important;white-space:nowrap!important}
+#chats #uzcProductCard > .uzc-open-details{display:block!important;margin:5px 0 0!important;min-height:40px!important;width:100%!important;background:#eff1ff!important;border:0!important;border-radius:15px!important;color:#293dea!important;font-size:14px!important;font-weight:600!important}
+#chats .uzc-scroll{display:flex!important;flex-direction:column!important;min-width:0!important;overflow-x:hidden!important;padding:8px var(--chat-gap) 10px!important;overflow-anchor:none!important}
+#chats .uzc-scroll>*{flex:none!important;min-width:0!important}
+#chats #uzcMessages{margin-top:auto!important;gap:5px!important}
+#chats #uzcMessages:has(>.uzc-empty:only-child){margin-block:auto!important}
+#chats #uzcMessages .uzc-empty{padding:16px 8px!important;gap:6px!important;text-wrap:balance!important}
+#chats #uzcOlder{margin:0 0 8px!important}
+#chats .uzc-day{margin:6px 0 5px!important;padding:4px 10px!important;line-height:1.25!important}
+#chats .uzc-message{max-width:81%!important;min-width:0!important;overflow-wrap:anywhere!important}
+#chats .uzc-message:not(.order-update){padding:8px 12px!important}
+#chats .uzc-message:not(.order-update) p{font-size:15px!important;line-height:1.34!important}
+#chats .uzc-message-meta{font-size:11px!important;line-height:13px!important;font-variant-numeric:tabular-nums!important}
+#chats .uzc-message-meta :is(time,.c3-read){display:inline-flex!important;align-items:center!important;flex:none!important}
+#chats .uzc-message.text163{position:relative!important}
+#chats .text163 p::after{content:""!important;display:inline-block!important;width:40px!important;height:0!important}
+#chats .text163.mine p::after{width:60px!important}
+#chats .text163 .uzc-message-meta{position:absolute!important;right:11px!important;bottom:8px!important;margin:0!important;gap:4px!important}
+#chats .uzc-message:not(.order-update):has(.uzc-msg-photos){width:min(256px,85%)!important;max-width:85%!important;padding:4px 4px 6px!important}
+#chats .uzc-message:has(.uzc-msg-photos)>p{padding:5px 8px 7px!important}
+#chats .uzc-msg-photos{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:248px!important;max-width:100%!important}
+#chats .uzc-msg-photos.single{grid-template-columns:minmax(0,1fr)!important}
+#chats .uzc-msg-photo{min-width:0!important;overflow:hidden!important}
+#chats .uzc-message .uzc-msg-photo img{border-radius:0!important}
+#chats .uzc-message:has(.uzc-msg-photos) .uzc-message-meta{padding:2px 6px 0!important}
+#chats .uzc-message.order-update{margin:3px 0!important;padding:12px 14px!important;border-radius:18px!important}
+#chats .order-update .order-update-label{margin-bottom:5px!important}
+#chats .order-update p{line-height:1.4!important}
+#chats .poc1-offer{min-width:0!important;margin:3px 0!important;overflow-wrap:anywhere!important;border-radius:20px!important}
+#chats .poc1-offer-update{max-width:100%!important;overflow-wrap:anywhere!important;border-radius:16px!important}
+#chats .poc1-offer-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#chats .poc1-offer-actions>button{height:auto!important;min-height:40px!important;white-space:normal!important;padding:5px 8px!important}
+#chats .poc1-counter-form input{min-width:0!important;max-width:100%!important;font-size:16px!important}
+#chats .uzc-closed{padding:10px var(--chat-gap) max(12px,var(--chat-bottom))!important}
+#chats .uzc-composer{gap:7px!important;padding:8px var(--chat-gap) max(10px,var(--chat-bottom))!important}
+#chats #ws39ChatActions{margin:0 calc(-1 * var(--chat-gap))!important;padding:0 var(--chat-gap)!important;border-radius:0!important}
+#chats .uzc-quick>button,#chats #swOfferShortcut{height:34px!important}
+#chats #uzcText{min-height:44px!important;max-height:110px!important;line-height:22px!important;font-size:16px!important;border-radius:22px!important;padding:11px 15px!important;box-sizing:border-box!important}
+#chats .uzc-send{width:44px!important;height:44px!important;min-width:44px!important}
+#chats .uzc-compose-foot{margin-top:-3px!important;line-height:13px!important}
+#chats .uzc-compose-foot .over-limit{color:#ad2f2f!important}
+#chats #uzcDraftLabel{max-height:40px!important;line-height:1.35!important;overflow:auto!important}
+#chats .uzc-secondary{flex:none!important}
+/* Reclaim space while the software keyboard is present, not by screen model. */
+#chats:is(.is-keyboard,.is-compact).is-thread .uzc-header{min-height:52px!important;padding-block:5px!important;gap:8px!important}
+#chats:is(.is-keyboard,.is-compact) .uzc-composer{padding-block:6px max(6px,var(--chat-bottom))!important;gap:5px!important}
+#chats:is(.is-keyboard,.is-compact) #uzcScroll{padding-block:6px!important}
+#chats.is-keyboard.is-compact #uzcProductCard,#chats.is-keyboard.is-short #ws39ChatActions{display:none!important}
+#chats.is-keyboard #uzcText{max-height:clamp(44px,calc(var(--chat-room) - 190px),110px)!important}
+#chats.is-short:not(.is-keyboard) #uzcText{max-height:66px!important}
+#chats.is-short #uzcForm:has(#uzcNewAttempt:not([hidden])){max-height:max(58px,calc(100% - 48px))!important;overflow-y:auto!important}
+#chats .uzc-composer:has(#uzcNewAttempt:not([hidden])) #ws39ChatActions{display:none!important}
+#chats.is-keyboard:has(.journal-counter:not([hidden])):not(:has(#uzcText:focus)) #uzcForm{display:none!important}
+#chats.is-keyboard:has(.journal-counter:not([hidden])):not(:has(#uzcText:focus)) #uzcProductCard{display:none!important}
+/* Details and notifications also sit outside .app. */
+#chats #uzcDetails{padding:12px var(--chat-gap) max(14px,var(--chat-bottom))!important}
+#chats #uzcDetails .uzc-sheet{max-height:min(86dvh,calc(var(--chat-room) - max(14px,var(--chat-bottom)) - 14px))!important}
+#chats #uzcDetails .uzc-sheet-head::before{content:""!important;position:absolute!important;inset:-13px 0 100%!important;background:#fff!important;z-index:-1!important;pointer-events:none!important}
+#chats #uzcActions>button{min-height:42px!important;height:auto!important;padding:9px 10px!important;white-space:normal!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+#chats #uzcActions:has(>button:nth-child(2):last-child) button{grid-column:1/-1!important}
+#chats #uzcActions:has(>button.primary) button.primary{min-height:46px!important}
+@media(max-width:359px){#chats #uzcActions{grid-template-columns:minmax(0,1fr)!important}}
+#chats .uzc-photo-viewer{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;padding-bottom:max(16px,var(--chat-bottom))!important}
+#uzcSellerOfferDialog{max-height:calc(100dvh - var(--uzr-safe-t,0px) - var(--uzr-safe-b,0px) - 20px)!important;margin-bottom:max(12px,var(--uzr-safe-b,0px))!important;overflow-y:auto!important}
+#swDialog[open]>header{padding:calc(var(--uzr-safe-t,0px) + 9px) 16px 9px!important}
+#swDialog[open] #swBody{padding-bottom:14px!important}
+#swDialog[open] #swBody>*{flex-shrink:0!important}
+#swDialog[open] #swBody>.sw-btn{flex:none!important;min-height:44px!important}
+#swDialog[open] .sw-person small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#swDialog[open]>footer{padding-bottom:calc(var(--uzr-safe-b,0px) + 10px)!important}
+#swDialog[open]:has(>nav.sw-navigation)>footer{padding-bottom:12px!important}
+#swDialog[open]>nav.sw-navigation{margin-bottom:calc(var(--uzr-safe-b,0px) + 8px)!important}
+#chats .uzc-item-photo:not(:has(>img))>.uzc-avatar{position:relative!important;inset:auto!important;width:46px!important;min-width:46px!important;height:46px!important;font-size:14px!important}
+#chats .poc1-offer:has(.journal-counter:not([hidden]))>.poc1-offer-actions{display:none!important}
+#chats .poc1-counter-form button{line-height:1.2!important;min-height:44px!important;height:auto!important;padding:6px 10px!important;overflow-wrap:anywhere!important}
+#chats .poc1-counter-form>div{grid-template-columns:minmax(0,1fr) auto!important}
+#chats.is-thread.is-keyboard.is-tiny .uzc-header{position:absolute!important;top:0!important;left:4px!important;z-index:10!important;padding:0!important;background:none!important;border:0!important}
+#chats.is-thread.is-keyboard.is-tiny .uzc-header>:not(#uzcBack){display:none!important}
+#chats.is-thread.is-keyboard.is-tiny #uzcScroll{padding-left:58px!important;padding-block:3px!important}
+#chats.is-thread.is-keyboard.is-tiny #uzcForm{padding-block:2px!important}
+#chats.is-short:not(.is-keyboard) .uzc-product-copy small{display:none!important}
+@media(max-height:450px){
+ #swDialog[open]>nav.sw-navigation{display:none!important}
+ #swDialog[open]:has(>nav.sw-navigation)>footer{padding-bottom:max(8px,var(--uzr-safe-b,0px))!important}
+ #chats.is-thread.is-short .c3-order-context .c3-payment{display:none!important}
+}
+#chats.is-short #uzcForm:has(#uzcNewAttempt:not([hidden])) #uzcText{max-height:44px!important}
+#chats.is-short #uzcForm:has(#uzcNewAttempt:not([hidden])){overscroll-behavior-y:contain!important}
+#chats.is-short #uzcError{max-height:clamp(32px,calc(var(--chat-room) * .20),56px)!important;line-height:1.3!important;padding-block:6px!important}
+#chats.is-short #uzcDraftLabel{margin:0!important}
+#chats.is-thread.is-short:not(.is-keyboard) #uzcProductCard{padding-block:4px!important}
+@media(min-width:480px){
+ #chats.is-thread.is-short:not(.is-keyboard) #uzcProductCard:has(>.c3-order-context + .uzc-open-details){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(104px,26%)!important;gap:6px!important;align-items:stretch!important}
+ #chats.is-thread.is-short #uzcProductCard>.uzc-open-details{margin:0!important;font-size:13px!important}
+}
+#chats.is-thread.is-cramped:not(.is-keyboard) #uzcProductCard:not(:has(>.uzc-open-details)){display:none!important}
+#chats.is-thread.is-cramped:not(.is-keyboard) #uzcProductCard .c3-order-context{display:none!important}
+#chats.is-thread.is-cramped:not(.is-keyboard) #uzcProductCard:has(>.uzc-open-details){display:block!important}
+#chats.is-thread.is-cramped:not(.is-keyboard) #ws39ChatActions{display:none!important}
+/* When the landscape safe area leaves <230px, move the staff shortcut to the right of the title. */
+@media(min-width:430px){
+ #chats.is-thread.is-cramped:not(.is-keyboard):has(#uzcProductCard>.uzc-open-details) .uzc-header{padding-right:calc(var(--chat-gap) + 136px)!important}
+ #chats.is-thread.is-cramped:not(.is-keyboard) #uzcConversation{position:static!important}
+ #chats.is-thread.is-cramped:not(.is-keyboard) #uzcProductCard:has(>.c3-order-context + .uzc-open-details){position:absolute!important;top:7px!important;right:var(--chat-gap)!important;width:128px!important;display:block!important;z-index:9!important;margin:0!important;padding:0!important}
+}
+
+}</style>
+<style id="spacing152">@layer spacing152{:is(#c64Layer,#buyout99) .c64-line-item>div{min-width:0!important;overflow-wrap:anywhere!important}
 :is(#c64Layer,#buyout99) .c64-line-item>div>:is(b,span){overflow-wrap:anywhere!important}
 #pay15.s91-order .s91-intro h1{text-wrap:balance}
 @media(max-width:359px){
@@ -36,21 +220,21 @@
  :is(#c64Layer,#buyout99) .c64-line-item>strong{max-width:100%!important;width:100%!important}
 }
 #chats .c3-order-context:has(.c3-payment) .d26-order-pill{display:none!important}
-#chats .c3-payment strong{display:inline-block;white-space:nowrap}
-#chats .c3-payment span{min-width:0;overflow-wrap:anywhere}
-#chats .c3-payment svg{flex:none}
-#chats .c3-order-context .uzc-product-copy strong{white-space:nowrap}
-@media(max-height:700px){
- #chats #uzcProductCard:has(.c3-order-context){padding-block:5px!important}
- #chats #uzcProductCard .c3-order-context{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center}
- #chats #uzcProductCard .c3-order-context .uzc-product-main{padding:6px 3px 6px 8px!important;gap:7px!important;min-width:0}
- #chats #uzcProductCard .c3-order-context .uzc-product-img{width:38px!important;min-width:38px!important;height:38px!important}
- #chats #uzcProductCard .c3-order-context .uzc-product-copy small{display:none!important}
- #chats #uzcProductCard .c3-order-context .uzc-product-copy strong{font-size:13px!important;white-space:normal!important;overflow-wrap:anywhere}
- #chats #uzcProductCard .c3-order-context .uzc-open-details{grid-row:1;grid-column:2;max-width:104px;padding:0 10px 0 0!important;font-size:12px!important;color:#293dea!important;line-height:1.2}
- #chats #uzcProductCard .c3-order-context .uzc-open-details svg{display:none!important}
- #chats .c3-order-context .c3-payment{grid-column:1/-1;padding:6px 8px!important;font-size:12px!important;gap:4px!important}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }</style><style id="spacing129">@layer spacing129{
 /* Compact surfaces: the native Telegram header and dock keep their safe areas. */
 #home #uzrHomeResultsV12{margin-bottom:0!important}
@@ -88,14 +272,14 @@
 :is(#buyout99,#c64Layer) .c64-main:has(.c64-amount)>.c64-error:empty{display:none!important}
 :is(#buyout99,#c64Layer) .c64-main:has(.c64-amount) .c64-btn{margin-top:12px!important}
 @media(max-height:810px){
- #chats:not(.is-thread):not(.is-admin) .uzc-header{margin-bottom:4px!important;padding-block:6px!important}
- #chats:not(.is-thread):not(.is-admin) .uzc-filters{margin-bottom:8px!important}
- #chats:not(.is-thread):not(.is-admin) .d26-chat-label{margin:14px 0 8px!important}
- #chats:not(.is-thread):not(.is-admin) .d26-chat-label:first-of-type{margin-top:0!important}
- #chats:not(.is-thread):not(.is-admin) :is(#swBotEntry,#uzcSupport){min-height:58px!important}
- #chats:not(.is-thread):not(.is-admin) .uzc-empty{padding:10px 0 4px!important;gap:5px!important}
- #chats:not(.is-thread):not(.is-admin) .uzc-empty>svg{padding:11px!important;border-radius:15px!important;margin:0!important}
- #chats:not(.is-thread):not(.is-admin) .uzc-empty p{max-width:310px!important;text-wrap:balance}
+
+
+
+
+
+
+
+
  #stock72:has(#s72-contact) main{padding-top:8px!important}
  #stock72 .s72-item{padding-bottom:12px!important;margin-bottom:0!important}
  #stock72 .s76-recipient{padding-block:12px!important}
@@ -130,11 +314,11 @@
  #stock72 #s72-contact .s76-total>div{margin-bottom:4px!important}
  #stock72:has(.note124) .s76-remember{margin:0!important;min-height:44px!important;align-items:center!important}
 }
-@media(max-height:710px){
- #chats:not(.is-thread):not(.is-admin) #c3ListSubtitle{display:none!important}
- #chats:not(.is-thread):not(.is-admin) .uzc-header{min-height:56px!important}
- #chats:not(.is-thread):not(.is-admin) #uzcListRows .uzc-empty:has(>b)>svg{display:none!important}
-}
+
+
+
+
+
 /* An empty grid is one state, not a product occupying half of the row. */
 #sellerProfile #sellerProductsGridV26>.upp33-empty{grid-column:1 / -1!important;width:100%!important;box-sizing:border-box!important;padding:18px 12px 8px!important}
 #home .uzr-home-empty{padding:26px 14px!important}
@@ -14150,22 +14334,22 @@ html body #swDialog#swDialog .sw-person .sw-chevron{display:block;overflow:visib
 #chats .poc1-offer>small{font-size:12px}
 #chats .poc1-offer-status{margin-top:4px;padding:4px 9px;font-size:11.5px}
 #chats .poc1-offer-actions>button{height:40px;font-size:13.5px}
-/* поле ввода — полностью скруглённое (pill) */
-html body #chats#chats #uzcText#uzcText{border-radius:999px!important;padding-left:18px!important;padding-right:18px!important}
-html body #chats#chats .uzc-composer :is(textarea,input,.uzc-input,form>div){border-radius:999px!important}
+
+
+
 /* ===== бейдж непрочитанных в нижнем меню (старый стиль был в удалённом CSS чатов) ===== */
 html body #uzrChatTabV12#uzrChatTabV12{position:relative}
 html body #uzrChatTabV12 #uzcUnreadBadge#uzcUnreadBadge{position:absolute!important;top:2px!important;left:calc(50% + 6px)!important;display:grid!important;place-items:center!important;min-width:18px!important;height:18px!important;margin:0!important;padding:0 5px!important;border-radius:999px!important;background:#2b44ff!important;color:#fff!important;font-size:10.5px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;box-shadow:0 0 0 2px #fff!important;pointer-events:none}
 html body #uzrChatTabV12 #uzcUnreadBadge#uzcUnreadBadge:empty{display:none!important}
 
 /* ===== нижняя панель админа в чатах (#uzcAdminDock) — как основное меню ===== */
-html body #chats #uzcAdminDock#uzcAdminDock{position:fixed!important;left:max(12px,var(--uzr-safe-l,0px));right:max(12px,var(--uzr-safe-r,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:60;display:grid!important;grid-template-columns:repeat(6,1fr);align-items:center;max-width:540px;height:64px;margin:0 auto;padding:6px;border:1px solid #ececea;border-radius:28px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.22)}
+html body #chats #uzcAdminDock#uzcAdminDock{position:fixed!important;left:max(12px,var(--uzr-safe-l,0px));right:max(12px,var(--uzr-safe-r,0px));bottom:calc(var(--uzr-safe-b,0px) + 8px);z-index:60;display:grid!important;grid-template-columns:repeat(6,1fr);align-items:center;max-width:540px;height:64px;margin:0 auto;padding:6px;border:1px solid #ececea;border-radius:28px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.22)}
 html body #chats #uzcAdminDock#uzcAdminDock[hidden]{display:none!important}
 html body #chats #uzcAdminDock>button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;height:52px;margin:0;padding:0 2px;border:0!important;border-radius:20px;background:none!important;color:#8a8a84;font-size:10.5px;font-weight:500;line-height:1.1;box-shadow:none!important}
 html body #chats #uzcAdminDock>button svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7}
 html body #chats #uzcAdminDock>button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body #chats #uzcAdminDock>button[aria-current=page]{background:#f0f0ee!important;color:#0b0b0b;font-weight:600}
-html body #chats:has(#uzcAdminDock:not([hidden])) #uzcList{padding-bottom:110px}
+
 html body #chats #uzcError#uzcError{border:0!important;border-radius:16px!important;background:#f4f3f1!important;box-shadow:none!important;color:#3a3a35!important;font-size:13px!important;padding:12px 14px!important}
 /* ==================== ЧАТЫ v3: мельче и круглее (по просьбе) ==================== */
 /* список */
@@ -16003,9 +16187,9 @@ html body #china#china .c64-tile-copy>span{font-size:11.5px!important;color:#a3a
 </style>
 <style id="uzr-design67-adapter">/* Keep Claude's appearance while retaining the established Telegram viewport contract. */
 html[data-uzr-theme] body #chats#chats#chats#chats.active{
- position:fixed!important;left:0!important;right:0!important;bottom:auto!important;
+ position:fixed!important;left:var(--uzr-safe-l,0px)!important;right:var(--uzr-safe-r,0px)!important;bottom:auto!important;
  top:calc(var(--uzc-vtop,0px) + var(--uzc-inset-t,var(--uzr-safe-t,0px)))!important;
- width:100%!important;max-width:560px!important;margin:0 auto!important;min-height:0!important;
+ width:auto!important;max-width:560px!important;margin:0 auto!important;min-height:0!important;
  height:max(120px,calc(var(--uzc-vh,100dvh) - var(--uzc-inset-t,var(--uzr-safe-t,0px))))!important;
  max-height:max(120px,calc(var(--uzc-vh,100dvh) - var(--uzc-inset-t,var(--uzr-safe-t,0px))))!important;
  z-index:850!important;transform:none!important;transition:none!important;
@@ -16584,7 +16768,7 @@ html body .app #viewed#viewed #viewedClearBtnV46#viewedClearBtnV46:focus-visible
 </style>
 <style id="uzr-chats-home82">
 /* Chats is a direct child of body, outside .app. List-only presentation. */
-html[data-uzr-theme] body #chats#chats#chats#chats#chats.active:not(.is-thread){top:var(--uzr-safe-t,0px)!important;left:var(--uzr-safe-l,0px)!important;right:var(--uzr-safe-r,0px)!important;bottom:0!important;width:auto!important;max-width:568px!important;height:auto!important;max-height:none!important;padding:0 var(--uzr-brand-gutter,16px) calc(var(--uzr-dock,86px) + 18px)!important;font-family:var(--uzbek-font,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif)!important;font-size:14px!important;font-weight:400!important;line-height:1.4!important;box-sizing:border-box!important;display:block!important;}
+html[data-uzr-theme] body #chats#chats#chats#chats#chats.active:not(.is-thread){max-width:568px!important;padding:0 var(--uzr-brand-gutter,16px) var(--uzc-dock-space)!important;font-family:var(--uzbek-font,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif)!important;font-size:14px!important;font-weight:400!important;line-height:1.4!important;box-sizing:border-box!important;display:block!important;}
 
 /* The first row has the same 10px top / 44px row / 9px bottom as Home.
    The lighter subtitle lives below it and cannot shift the title or actions. */
@@ -17002,7 +17186,7 @@ html[data-uzr-theme] body #chats#chats#chats .uzc-header #uzcBack svg{
 
 /* The staff inbox has an extra Back action; give it its own grid column. */
 html body #chats#chats#chats#chats.is-admin:not(.is-thread) .uzc-header{
- grid-template-columns:40px minmax(0,1fr) 40px 40px!important;column-gap:6px!important}
+ grid-template-columns:46px minmax(0,1fr) 40px 40px!important;column-gap:6px!important}
 html body #chats#chats#chats#chats.is-admin:not(.is-thread) #uzcBack{grid-column:1!important;grid-row:1!important}
 html body #chats#chats#chats#chats.is-admin:not(.is-thread) #uzcTitle{grid-column:2!important}
 html body #chats#chats#chats#chats.is-admin:not(.is-thread) #uzcSearchToggle{grid-column:3!important}
@@ -23001,8 +23185,8 @@ function navigatePage(id){
  const navId=id==="d26Stock"?"home":["wallet128","favorites","viewed","settingsPage","faq","support","legalCenter","legalDocument","legalSection","myProducts","sellerProfile","orders","contactRequest","contactRequests","uzpEdit","uzpCollection","uzrCollectionMine","uzrCollectionEdit","uzrCollectionView"].includes(id)?"profile":id;document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===navId));
  const app=document.querySelector(".app"),scroller=document.scrollingElement||document.documentElement;
  if(app)app.scrollTop=0;if(scroller)scroller.scrollTop=0;document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);target.scrollTop=0;
- requestAnimationFrame(()=>{if(app)app.scrollTop=0;if(scroller)scroller.scrollTop=0;target.scrollTop=0;window.scrollTo(0,0)});
- setTimeout(()=>{if(app)app.scrollTop=0;if(scroller)scroller.scrollTop=0;target.scrollTop=0;window.scrollTo(0,0)},30);
+ requestAnimationFrame(()=>{if(app)app.scrollTop=0;if(scroller)scroller.scrollTop=0;if(id!=='chats')target.scrollTop=0;window.scrollTo(0,0)});
+ setTimeout(()=>{if(app)app.scrollTop=0;if(scroller)scroller.scrollTop=0;if(id!=='chats')target.scrollTop=0;window.scrollTo(0,0)},30);
  render();
  if(id==='home')window.uzrCollectionHomeReady?.();
  setTimeout(()=>window.lucide&&lucide.createIcons(),0);
@@ -29749,6 +29933,7 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
    const saved=listReturn84?.admin===adminMode?listReturn84:null;
    list(adminMode,saved?.filter||'all',saved);return true;
   }
+  if($c('uzcSearchBox')&&!$c('uzcSearchBox').hidden){searchBox163(false,true);return true;}
   if(adminMode){backToAdmin();return true;}
   return false;
  }
@@ -29820,7 +30005,7 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  const cash=value=>Number.isFinite(Number(value))?Number(value).toLocaleString('ru-RU')+productCardCopyV12(' сум',' so‘m'):'\u0426\u0435\u043d\u0430 \u043d\u0435 \u0443\u043a\u0430\u0437\u0430\u043d\u0430';
  function dateValue(value){if(typeof value==='number')return new Date(value);let v=String(value||'');if(/^\d{4}-\d\d-\d\d \d/.test(v))v=v.replace(' ','T')+'Z';return new Date(v);}
  function timeLabel(value,full=false){const d=dateValue(value);if(!Number.isFinite(d.getTime()))return '';if(full)return d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});const now=new Date();return d.toDateString()===now.toDateString()?d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'});}
- function dayLabel(ms){const d=dateValue(ms);if(!Number.isFinite(d.getTime()))return '';const now=new Date(),y=new Date();y.setDate(y.getDate()-1);return d.toDateString()===now.toDateString()?'\u0421\u0435\u0433\u043e\u0434\u043d\u044f':d.toDateString()===y.toDateString()?'\u0412\u0447\u0435\u0440\u0430':d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});}
+ function dayLabel(ms){const d=dateValue(ms);if(!Number.isFinite(d.getTime()))return '';const now=new Date(),y=new Date();y.setDate(y.getDate()-1);return d.toDateString()===now.toDateString()?tr163('Сегодня','Bugun'):d.toDateString()===y.toDateString()?tr163('Вчера','Kecha'):d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});}
  const safeImage=value=>{const v=String(value||'');return /^(https:\/\/|data:image\/(?:jpeg|png|webp);base64,|blob:)/i.test(v)?v:'';};
  function productBy(id){try{return products.find(p=>Number(p.listingId||0)===Number(id));}catch{return null;}}
  function officialLogo(){try{return OFFICIAL_STORE_LOGO||'';}catch{return '';}}
@@ -29829,13 +30014,13 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  function imageFallbacks(root){root.querySelectorAll('.uzc-avatar img,.uzc-product-img img,.uzc-item-photo>img').forEach(img=>{img.onerror=()=>{img.remove();};});}
  function profileMeta(c){
   const m=metadata.get(c.id)||{},r=c.request||{},p=productBy(r.listingId||m.listingId),me=String(currentTelegramIdV108()||'');
-  if(c.kind==='ur')return {name:adminMode?(m.customerName||m.customer_name||c.customerName||c.order?.customerName||'\u041f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044c'):'UZBEK',subtitle:c.number||c.order?.number||c.title||'\u041e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 \u0437\u0430\u043a\u0430\u0437',avatar:officialLogo(),official:true,image:safeImage((c.order?.items||m.items||[])[0]?.imageUrl||(c.order?.items||m.items||[])[0]?.image||(c.order?.items||m.items||[])[0]?.image_url),product:p};
-  if(c.kind==='support')return {name:adminMode?'\u041e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u0435 '+String(c.ownerId||''):'\u041f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430 UZBEK',subtitle:'\u0412\u043e\u043f\u0440\u043e\u0441\u044b \u043f\u043e \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044e',avatar:'',official:false};
+  if(c.kind==='ur')return {name:adminMode?(m.customerName||m.customer_name||c.customerName||c.order?.customerName||tr163('Покупатель','Xaridor')):'UZBEK',subtitle:c.number||c.order?.number||c.title||tr163('Официальный заказ','Rasmiy buyurtma'),avatar:officialLogo(),official:true,image:safeImage((c.order?.items||m.items||[])[0]?.imageUrl||(c.order?.items||m.items||[])[0]?.image||(c.order?.items||m.items||[])[0]?.image_url),product:p};
+  if(c.kind==='support')return {name:adminMode?tr163('Обращение ','Murojaat ')+String(c.ownerId||''):tr163('Поддержка UZBEK','UZBEK yordami'),subtitle:tr163('Вопросы по приложению','Ilova bo‘yicha savollar'),avatar:'',official:false};
   const sellerId=String(r.sellerTelegramId||m.sellerTelegramId||p?.sellerTelegramId||''),buyerId=String(r.buyerTelegramId||m.buyerTelegramId||'');
   const isSeller=sellerId===me;
   const peerId=isSeller?buyerId:sellerId;
   let name=isSeller?(r.buyerName||m.buyerName):(r.sellerName||m.sellerName||p?.sellerName);
-  return {name:name||c.number||r.number||'R-\u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0430',subtitle:[r.title||m.productName||c.title||'Товар',(r.price??m.price??p?.price)!=null?(window.UzbPriceType?.agreed({...p,...m,...r},r.price??m.price??p?.price)||cash(r.price??m.price??p?.price)):''].filter(Boolean).join(' · '),avatar:/^\d+$/.test(peerId)?MARKETPLACE_API+'/telegram-avatar?telegramId='+peerId:'',image:safeImage(r.imageUrl||m.imageUrl||p?.image),product:p,isSeller};
+  return {name:name||c.number||r.number||'R-переписка',subtitle:[r.title||m.productName||c.title||tr163('Товар','Mahsulot'),(r.price??m.price??p?.price)!=null?(window.UzbPriceType?.agreed({...p,...m,...r},r.price??m.price??p?.price)||cash(r.price??m.price??p?.price)):''].filter(Boolean).join(' · '),avatar:/^\d+$/.test(peerId)?MARKETPLACE_API+'/telegram-avatar?telegramId='+peerId:'',image:safeImage(r.imageUrl||m.imageUrl||p?.image),product:p,isSeller};
  }
  async function enrich(kind,e){
   const paths=kind==='r'?['/contact-requests']:kind==='ur'?[adminMode?'/admin/orders':'/orders']:kind==='all'?[...(adminMode?[]:['/contact-requests']),adminMode?'/admin/orders':'/orders']:[];
@@ -29851,51 +30036,146 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  function closePhoto(){$c('uzcPhotoViewer').hidden=true;$c('uzcPhotoLarge').removeAttribute('src');}
  function pause(){offerDialog.close();saveDraft();epoch++;clearTimeout(poll);poll=null;for(const c of readControllers)c.abort();readControllers.clear();refreshBusy=false;listLoading=false;syncFailures=0;releaseURLs();closeDetails();closePhoto();document.body.classList.remove('uzr-chat-thread','uzr-chat-active','uzr-chat-admin');$c('chats').classList.remove('is-thread','is-admin');$c('uzcAdminDock')?.setAttribute('hidden','');}
  function go(){opening=true;try{$c('checkoutView')?.classList.remove('open');page('chats');}finally{opening=false;}}
- function mode(thread){document.body.classList.add('uzr-chat-active');document.body.classList.toggle('uzr-chat-admin',adminMode);$c('chats').classList.toggle('is-admin',adminMode);if($c('uzcAdminDock'))$c('uzcAdminDock').hidden=!adminMode||thread;$c('chats').classList.toggle('is-thread',thread);document.body.classList.toggle('uzr-chat-thread',thread);$c('uzcListBrand').hidden=thread;$c('uzcSearchToggle').hidden=thread;$c('uzcHeaderAvatar').hidden=!thread;$c('uzcHeaderCaption').hidden=!thread;$c('c3ListSubtitle').hidden=thread;$c('c3More').hidden=!thread||adminMode;viewport();}
+ function mode(thread){
+  if(thread)chatViewAnchor={bottom:true,top:0};
+  $c('chats').scrollTop=0;
+  $c('uzcText').labels[0].textContent=tr163('Сообщение, до 1 000 символов','Xabar, 1 000 belgigacha');
+  $c('uzcLimitHint').textContent=tr163('До 1 000 символов','1 000 belgigacha');
+  $c('uzcScroll').setAttribute('aria-label',tr163('История сообщений','Xabarlar tarixi'));
+  $c('uzcNewAttempt').textContent=tr163('Начать новую попытку','Yangi urinish');
+  $c('uzcText').placeholder=tr163('Сообщение…','Xabar…');
+  $c('uzcSend').setAttribute('aria-label',tr163('Отправить','Yuborish'));
+  $c('uzcOlder').textContent=tr163('Предыдущие сообщения','Oldingi xabarlar');
+  $c('uzcRefresh').setAttribute('aria-label',tr163('Обновить','Yangilash'));
+  $c('uzcBack').setAttribute('aria-label',tr163('Назад','Orqaga'));
+  document.body.classList.add('uzr-chat-active');document.body.classList.toggle('uzr-chat-admin',adminMode);$c('chats').classList.toggle('is-admin',adminMode);if($c('uzcAdminDock'))$c('uzcAdminDock').hidden=!adminMode||thread;$c('chats').classList.toggle('is-thread',thread);document.body.classList.toggle('uzr-chat-thread',thread);$c('uzcListBrand').hidden=thread;$c('uzcSearchToggle').hidden=thread;$c('uzcHeaderAvatar').hidden=!thread;$c('uzcHeaderCaption').hidden=!thread;$c('c3ListSubtitle').hidden=true;$c('c3More').hidden=!thread||!chat?.kind||adminMode;viewport();}
  let ac13ModerationSeen=0;
- function reset(){$c('chats').classList.remove('is-support');$c('uzcDetails').classList.remove('is-support');journalEvents.clear();$c('swOfferShortcut')?.remove();const offerRoot=$c('uzcSellerOffers');offerRoot.hidden=true;offerRoot.replaceChildren();offerRoot.dataset.signature='';ac13ModerationSeen=0;pause();chat=null;startListing=0;startProduct=null;messages=new Map();oldest=null;newest=0;lastReadSent=0;attempt=null;photosSelected=[];$c('uzcProductCard').dataset.contextSignature='';clearError();}
+ function reset(){$c('chats').classList.remove('is-support');$c('uzcDetails').classList.remove('is-support');journalEvents.clear();$c('swOfferShortcut')?.remove();const offerRoot=$c('uzcSellerOffers');offerRoot.hidden=true;offerRoot.replaceChildren();offerRoot.dataset.signature='';ac13ModerationSeen=0;pause();chat=null;startListing=0;startProduct=null;messages=new Map();oldest=null;newest=0;lastReadSent=0;attempt=null;photosSelected=[];$c('uzcProductCard').dataset.contextSignature='';clearError();
+  // Never show the previous peer, request or order while the next one is loading.
+  const view=$c('uzcConversation'),av=$c('uzcHeaderAvatar');
+  delete view.dataset.kind;delete view.dataset.ac13ChatId;
+  delete av.dataset.peerChat;delete av.dataset.peerLoaded;delete av.dataset.peerLoading;
+  av.className='uzc-avatar';av.replaceChildren();
+  window.UzrProfiles12?.wireChat?.({});
+  for(const id of ['uzcProductCard','uzcInfo','uzcActions','uzcStatus','uzcDetailsTitle','uzcQuickReplies'])$c(id).replaceChildren();
+  $c('uzcOlder').hidden=true;$c('ws39ChatActions').scrollLeft=0;
+  $c('uzcMessages').dataset.signature='';$c('uzcMessages').replaceChildren();
+  detailsFocus=null;
+ }
  function badgeValue(n){const b=$c('uzcUnreadBadge');if(!b)return;b.textContent=Number(n)>0?(n>99?'99+':String(n)):'';}
- function listShell(){
-  $c('uzcList').innerHTML=`${adminMode?'<p class="uzc-admin-label">\u0410\u0414\u041c\u0418\u041d \u00b7 \u041e\u0411\u0420\u0410\u0429\u0415\u041d\u0418\u042f \u041a \u041c\u0410\u0413\u0410\u0417\u0418\u041d\u0423</p>':''}<div class="uzc-list-heading"><h2>${adminMode?'\u0417\u0430\u043a\u0430\u0437\u044b \u0438 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430':'\u0427\u0430\u0442\u044b'}</h2><span id="uzcListCount"></span></div>
-   <label class="uzc-search" id="uzcSearchBox" hidden>${icon('search')}<input id="uzcSearchInput" type="search" autocomplete="off" placeholder="\u0418\u043c\u044f, \u0442\u043e\u0432\u0430\u0440 \u0438\u043b\u0438 \u043d\u043e\u043c\u0435\u0440" aria-label="\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d\u043d\u044b\u043c \u0447\u0430\u0442\u0430\u043c"></label>
-   ${true?`<div class="uzc-filters" role="group" aria-label="\u0424\u0438\u043b\u044c\u0442\u0440 \u0447\u0430\u0442\u043e\u0432">${[['all','\u0412\u0441\u0435'],...(adminMode?[]:[['buying','\u041f\u043e\u043a\u0443\u043f\u0430\u044e'],['selling','\u041f\u0440\u043e\u0434\u0430\u044e']]),['ur','\u0417\u0430\u043a\u0430\u0437\u044b'],...(adminMode?[['support','\u041f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430']]:[]),['closed','\u0410\u0440\u0445\u0438\u0432'],...(visibilityReady?[['hidden','\u0421\u043a\u0440\u044b\u0442\u044b\u0435']]:[])].map(([k,v])=>`<button type="button" data-uzc-filter="${k}" aria-pressed="${filter===k}">${v}</button>`).join('')}</div>`:''}
-   ${adminMode?'':`<h3 class="d26-chat-label" data-d26-uz="Tezkor kirish">Быстрый доступ</h3><div class="d26-chat-quick"><button type="button" class="uzc-support-row" id="uzcSupport"><span class="uzc-avatar">${supportAvatar()}</span><span class="uzc-grow"><b>\u041f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430 UZBEK</b><small>\u0412\u043e\u043f\u0440\u043e\u0441\u044b \u043f\u043e \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0438 \u0437\u0430\u043a\u0430\u0437\u0430\u043c</small></span>${icon('chevron')}</button></div><h3 class="d26-chat-label" data-d26-uz="So‘nggi suhbatlar">Недавние</h3>`}
-   <div id="uzcListRows"></div><button type="button" class="uzc-older" id="uzcMore" hidden>\u0417\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044c \u0435\u0449\u0451</button><p class="uzc-info-note" id="uzcListScope" hidden>\u041f\u043e\u0438\u0441\u043a \u0438 \u0444\u0438\u043b\u044c\u0442\u0440\u044b \u043f\u0440\u0438\u043c\u0435\u043d\u0435\u043d\u044b \u043a \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d\u043d\u044b\u043c \u0447\u0430\u0442\u0430\u043c.</p>`;
+ const tr163=(ru,uz)=>productCardCopyV12(ru,uz);
+ function revealFilter163(){
+  const bar=$c('uzcList').querySelector('.uzc-filters'),active=bar?.querySelector('[aria-pressed="true"]');
+  if(!active)return;
+  const pad=parseFloat(getComputedStyle(bar).paddingLeft)||0,box=bar.getBoundingClientRect(),chip=active.getBoundingClientRect();
+  if(chip.right>box.right-pad)bar.scrollLeft+=chip.right-box.right+pad;
+  else if(chip.left<box.left+pad)bar.scrollLeft+=chip.left-box.left-pad;
+ }
+ function searchBox163(show,focus=false){
+  const field=$c('uzcSearchInput'),toggle=$c('uzcSearchToggle');
+  if(!show){field.blur();searchTerm='';field.value='';}
+  $c('uzcSearchBox').hidden=!show;
+  toggle.setAttribute('aria-expanded',String(show));
+  toggle.setAttribute('aria-label',show?tr163('Закрыть поиск','Qidiruvni yopish'):tr163('Поиск чатов','Chatlarni qidirish'));
+  toggle.innerHTML=icon(show?'close':'search');
+  $c('uzcList').classList.toggle('recent163',!show&&!adminMode&&filter==='all');
+  if(focus){$c('chats').scrollTop=0;renderListRows();if(show)field.focus({preventScroll:true});}
+ }
+ function listShell(showSearch=!!searchTerm){
+  const t=tr163,filters=[['all',t('Все','Barchasi')]];
+  if(!adminMode)filters.push(['buying',t('Покупаю','Xaridlar')],['selling',t('Продаю','Sotuvlar')]);
+  filters.push(['ur',t('Заказы','Buyurtmalar')]);
+  if(adminMode)filters.push(['support',t('Поддержка','Yordam')]);
+  filters.push(['closed',t('Архив','Arxiv')]);
+  if(visibilityReady)filters.push(['hidden',t('Скрытые','Yashirin')]);
+  const pane=$c('uzcList');
+  if(adminMode){
+   const labels={home:t('Главная','Asosiy'),official:t('Товары','Tovarlar'),cleanup:t('Очистка','Tozalash'),chats:t('Чаты','Chatlar')};
+   for(const b of document.querySelectorAll('#uzcAdminDock [data-uzc-admin-tab]')){
+     const label=labels[b.dataset.uzcAdminTab];if(label)b.querySelector('span').textContent=label;
+   }
+  }
+  pane.classList.add('no-rows163');
+  pane.innerHTML=`${adminMode?'<p class="uzc-admin-label">'+t('Админ · обращения к магазину','Admin · do‘konga murojaatlar')+'</p>':''}<span id="uzcListCount" hidden></span>
+   <label class="uzc-search" id="uzcSearchBox" hidden>${icon('search')}<input id="uzcSearchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="${t('Имя, товар или номер','Ism, mahsulot yoki raqam')}" aria-label="${t('Поиск по загруженным чатам','Yuklangan chatlardan qidirish')}"></label>
+   <div class="uzc-filters" role="group" aria-label="${t('Фильтр чатов','Chatlar filtri')}">${filters.map(([k,v])=>`<button type="button" data-uzc-filter="${k}" aria-pressed="${filter===k}">${v}</button>`).join('')}</div>
+   ${adminMode?'':`<div class="d26-chat-quick"><button type="button" class="uzc-support-row" id="uzcSupport"><span class="uzc-avatar">${supportAvatar()}</span><span class="uzc-grow"><b>${t('Поддержка UZBEK','UZBEK yordami')}</b><small>${t('Вопросы по приложению и заказам','Ilova va buyurtmalar bo‘yicha savollar')}</small></span>${icon('chevron')}</button></div><h3 class="d26-chat-label">${t('Недавние','So‘nggi suhbatlar')}</h3>`}
+   <div id="uzcListRows"></div><button type="button" class="uzc-older" id="uzcMore" hidden>${t('Загрузить ещё','Yana yuklash')}</button><p class="uzc-info-note" id="uzcListScope" hidden>${t('Поиск и фильтры применены к загруженным чатам.','Qidiruv va filtrlar yuklangan chatlarga qo‘llanadi.')}</p>`;
   $c('uzcSupport')?.addEventListener('click',support);
   if(!adminMode)window.SellerWatch?.chatEntry();
-  $c('uzcList').querySelectorAll('[data-uzc-filter]').forEach(b=>b.onclick=()=>{const next=b.dataset.uzcFilter;b.closest('details')?.removeAttribute('open');if((next==='hidden')!==(filter==='hidden')){list(adminMode,next);return;}filter=next;renderListRows();});
-  $c('uzcSearchInput').value=searchTerm;$c('uzcSearchBox').hidden=!searchTerm;
-  $c('uzcSearchInput').oninput=e=>{searchTerm=e.target.value;renderListRows();};
+  pane.querySelectorAll('[data-uzc-filter]').forEach(b=>b.onclick=()=>{
+   const next=b.dataset.uzcFilter;
+   if((next==='hidden')!==(filter==='hidden')){list(adminMode,next);return;}
+   filter=next;renderListRows();revealFilter163();
+  });
+  const field=$c('uzcSearchInput');
+  field.value=searchTerm;
+  field.onfocus=field.onblur=queueChatViewport;
+  field.oninput=e=>{searchTerm=e.target.value;renderListRows();};
+  field.onkeydown=e=>{if(e.key==='Enter')field.blur();};
   $c('uzcMore').onclick=moreList;
+  searchBox163(showSearch);revealFilter163();
  }
+
+
+
+
+
+
+
+
+
+
+
+
+
  function renderListRows(){
   const root=$c('uzcListRows');if(!root)return;
   $c('uzcList').querySelectorAll('[data-uzc-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.uzcFilter===filter)));
   const term=searchTerm.toLocaleLowerCase('ru-RU').trim();
   const rows=listed.filter(c=>(c.hasMessages===true||Number(c.lastMessageId)>0)&&(filter==='all'||filter==='hidden'||filter==='closed'&&c.status==='closed'||filter==='buying'&&c.kind==='r'&&!profileMeta(c).isSeller&&c.status!=='closed'||filter==='selling'&&c.kind==='r'&&profileMeta(c).isSeller&&c.status!=='closed'||c.kind===filter&&c.status!=='closed')&&(!term||[profileMeta(c).name,profileMeta(c).subtitle,c.number,c.id,c.title,c.preview].join(' ').toLocaleLowerCase('ru-RU').includes(term)));
-  if(!adminMode&&filter==='all'&&!term){
+  const recent=!adminMode&&filter==='all'&&!term&&$c('uzcSearchBox').hidden;
+  $c('uzcList').classList.toggle('recent163',recent);
+  if(recent){
    const supportRow=$c('uzcSupport'),supportChat=rows.find(c=>c.kind==='support');
-   if(supportRow){const hint=supportRow.querySelector('small');if(hint)hint.textContent=supportChat?.preview||'Вопросы по приложению и заказам';
+   if(supportRow){const hint=supportRow.querySelector('small');if(hint)hint.textContent=supportChat?.preview||tr163('Вопросы по приложению и заказам','Ilova va buyurtmalar bo‘yicha savollar');
     supportRow.querySelector('.uzc15-support-unread')?.remove();if(Number(supportChat?.unread)>0){const badge=document.createElement('span');badge.className='uzc-unread uzc15-support-unread';badge.textContent=supportChat.unread>99?'99+':String(supportChat.unread);supportRow.append(badge)}
    }
    for(let i=rows.length-1;i>=0;i--)if(rows[i].kind==='support')rows.splice(i,1);
   }
+  $c('uzcList').classList.toggle('no-rows163',!rows.length);
   rows.sort((a,b)=>(dateValue(b.updatedAt).getTime()||0)-(dateValue(a.updatedAt).getTime()||0));
   $c('uzcListCount').textContent=String(rows.length);$c('uzcMore').hidden=!listCursor;$c('uzcMore').disabled=listLoading;$c('uzcListScope').hidden=!listCursor||(!term&&filter==='all');
-  const signature=JSON.stringify([adminMode,filter,listed.length,rows.map(c=>{const m=profileMeta(c);return [c.id,m.name,m.subtitle,m.avatar,m.image,m.official,c.preview,c.unread,c.status,timeLabel(c.updatedAt||c.createdAt)];})]);
+  const signature=JSON.stringify([adminMode,filter,!!term,listed.length,rows.map(c=>{const m=profileMeta(c);return [c.id,m.name,m.subtitle,m.avatar,m.image,m.official,c.preview,c.unread,c.status,timeLabel(c.updatedAt||c.createdAt)];})]);
   if(root.dataset.listSignature===signature)return;root.dataset.listSignature=signature;root.replaceChildren();
   for(const c of rows){const m=profileMeta(c),b=document.createElement('button');b.type='button';b.className='uzc-row'+(Number(c.unread)>0?' is-unread':'');b.dataset.chatId=c.id;b.setAttribute('aria-label',[m.name,m.subtitle,c.unread?c.unread+' \u043d\u0435\u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u043d\u044b\u0445':'',c.status==='closed'?'\u0417\u0430\u043a\u0440\u044b\u0442':''].filter(Boolean).join('. '));
-   b.innerHTML=`${c.kind==='support'?`<span class="uzc-avatar">${supportAvatar()}</span>`:(c.kind==='r'&&m.image?`<span class="uzc-item-photo"><img src="${esc(m.image)}" alt="">${avatarHTML(m.name,m.avatar,false,c.id)}</span>`:avatarHTML(m.name,m.avatar,m.official,c.kind==='r'?c.id:''))}<span class="uzc-row-copy"><b>${esc(m.name)}</b><small>${esc(m.subtitle)}</small><p>${esc((c.preview||(c.status==='closed'?'\u041f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0430':'\u041d\u0435\u0442 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439')))}</p></span><span class="uzc-row-meta"><time>${esc(timeLabel(c.updatedAt||c.createdAt))}</time>${Number(c.unread)>0?`<span class="uzc-unread">${c.unread>99?'99+':Number(c.unread)}</span>`:c.status==='closed'?icon('lock'):''}</span>`;
+   b.innerHTML=`${c.kind==='support'?`<span class="uzc-avatar">${supportAvatar()}</span>`:(c.kind==='r'&&m.image?`<span class="uzc-item-photo"><img src="${esc(m.image)}" alt="">${avatarHTML(m.name,m.avatar,false,c.id)}</span>`:avatarHTML(m.name,m.avatar,m.official,c.kind==='r'?c.id:''))}<span class="uzc-row-copy"><b>${esc(m.name)}</b><small>${esc(m.subtitle)}</small><p>${esc((c.preview||(c.status==='closed'?tr163('Переписка завершена','Suhbat yakunlangan'):tr163('Нет сообщений','Xabarlar yo‘q'))))}</p></span><span class="uzc-row-meta"><time>${esc(timeLabel(c.updatedAt||c.createdAt))}</time>${Number(c.unread)>0?`<span class="uzc-unread">${c.unread>99?'99+':Number(c.unread)}</span>`:c.status==='closed'?icon('lock'):''}</span>`;
    b.onclick=()=>open(c.id,adminMode);root.append(b);
   }
-  if(!rows.length)root.innerHTML=`<div class="uzc-empty">${icon('chat')}<b>${listed.length?'\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e':'\u041f\u043e\u043a\u0430 \u043d\u0435\u0442 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043e\u043a'}</b><p>${listed.length?'\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u0435 \u0444\u0438\u043b\u044c\u0442\u0440 \u0438\u043b\u0438 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u0435 \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u0447\u0430\u0442\u044b.':(filter==='hidden'?'\u0421\u043a\u0440\u044b\u0442\u044b\u0445 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043e\u043a \u043d\u0435\u0442.':adminMode?'\u0417\u0434\u0435\u0441\u044c \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f \u043f\u043e\u0441\u043b\u0435 \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u043f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044f \u0438\u043b\u0438 \u043c\u0435\u043d\u0435\u0434\u0436\u0435\u0440\u0430.':'\u0414\u0438\u0430\u043b\u043e\u0433 \u043f\u043e\u044f\u0432\u0438\u0442\u0441\u044f \u043f\u043e\u0441\u043b\u0435 \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u043d\u043e\u0433\u043e \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f. \u041f\u0440\u043e\u0441\u0442\u043e\u0435 \u043e\u0442\u043a\u0440\u044b\u0442\u0438\u0435 \u043e\u043a\u043d\u0430 \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442.')}</p></div>`;
+  if(!rows.length){
+   const t=tr163,filtered=!!term||filter!=='all';
+   const title=term?t('Ничего не найдено','Hech narsa topilmadi'):
+    filter==='hidden'?t('Нет скрытых чатов','Yashirin chatlar yo‘q'):
+    filter==='closed'?t('Архив пуст','Arxiv bo‘sh'):
+    filtered?t('В этом разделе нет чатов','Bu bo‘limda chatlar yo‘q'):t('Пока нет переписок','Hozircha chatlar yo‘q');
+   const note=term?t('Попробуй другое имя, товар или номер.','Boshqa ism, mahsulot yoki raqamni sinab ko‘ring.'):
+     filtered?'':adminMode?t('Здесь появятся сообщения покупателей.','Xaridorlar xabarlari shu yerda ko‘rinadi.'):
+     t('Чат появится после первого сообщения.','Chat birinchi xabardan keyin paydo bo‘ladi.');
+   root.innerHTML=`<div class="uzc-empty">${icon('chat')}<b>${title}</b>${note?'<p>'+note+'</p>':''}</div>`;
+  }
+
   imageFallbacks(root);hydratePeerAvatars(root);$c('uzcListCount').textContent=String(rows.length);$c('uzcMore').hidden=!listCursor;$c('uzcMore').disabled=listLoading;$c('uzcListScope').hidden=!listCursor||(!term&&filter==='all');
  }
  async function moreList(){if(listLoading||!listCursor)return;listLoading=true;const e=epoch;$c('uzcMore').disabled=true;try{const d=await api((adminMode?'/admin/chats':'/chats')+'?before='+encodeURIComponent(listCursor)+(filter==='hidden'?'&hidden=1':''));if(e!==epoch)return;const byId=new Map(listed.map(c=>[c.id,c]));for(const c of d.chats||[])byId.set(c.id,c);listed=[...byId.values()];listCursor=d.nextCursor;renderListRows();}catch(x){if(e===epoch)fail(x);}finally{if(e===epoch){listLoading=false;if($c('uzcMore'))$c('uzcMore').disabled=false;}}}
  async function list(admin=false,selection='all',returnState=null){
   if(busy)return;if(admin===true&&currentPageId()==='adminPanel')adminReturnTab=document.querySelector('#adminV89Dock [data-admin-v89-tab].on')?.dataset.adminV89Tab||'home';
-  listReturn84=null;reset();adminMode=admin===true;listed=returnState?[...returnState.listed]:[];filter=returnState?.filter||selection;searchTerm=returnState?.searchTerm||'';listCursor=returnState?.cursor||null;const e=epoch;go();mode(false);$c('uzcTitle').textContent='\u0427\u0430\u0442\u044b';$c('uzcBack').hidden=!admin;$c('uzcBack').title=admin?'\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0432 \u0430\u0434\u043c\u0438\u043d\u043a\u0443':'\u041a \u0441\u043f\u0438\u0441\u043a\u0443';$c('uzcConversation').hidden=true;$c('uzcList').hidden=false;listShell();if(returnState){renderListRows();restoreListPosition84(returnState,e);scheduleSync(4000);return;}$c('uzcListRows').innerHTML='<div class="uzc-empty" role="status">\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u043c \u0447\u0430\u0442\u044b\u2026</div>';
-  try{const d=await api((adminMode?'/admin/chats':'/chats')+(filter==='hidden'?'?hidden=1':''));if(e!==epoch)return;visibilityReady=!!d.capabilities?.chatVisibility;listed=d.chats||[];listCursor=d.nextCursor;listShell();renderListRows();if(!adminMode&&filter!=='hidden')badgeValue(d.unreadTotal||0);
+  listReturn84=null;reset();adminMode=admin===true;listed=returnState?[...returnState.listed]:[];filter=returnState?.filter||selection;searchTerm=returnState?.searchTerm||'';listCursor=returnState?.cursor||null;const e=epoch;go();mode(false);$c('uzcTitle').textContent=tr163('Чаты','Chatlar');$c('uzcBack').hidden=!admin;$c('uzcBack').title=admin?'Вернуться в админку':'К списку';$c('uzcConversation').hidden=true;$c('uzcList').hidden=false;listShell(!!returnState?.searchOpen||!!searchTerm);if(returnState){renderListRows();restoreListPosition84(returnState,e);scheduleSync(4000);return;}$c('uzcListRows').innerHTML='<div class="uzc-empty" role="status">'+tr163('Загружаем чаты…','Chatlar yuklanmoqda…')+'</div>';
+  try{const d=await api((adminMode?'/admin/chats':'/chats')+(filter==='hidden'?'?hidden=1':''));if(e!==epoch)return;visibilityReady=!!d.capabilities?.chatVisibility;listed=d.chats||[];listCursor=d.nextCursor;const focus=document.activeElement===$c('uzcSearchInput');
+   if(visibilityReady!==!!$c('uzcList').querySelector('[data-uzc-filter="hidden"]')){
+    listShell(!$c('uzcSearchBox').hidden);
+    if(focus)$c('uzcSearchInput').focus({preventScroll:true});
+   }
+   renderListRows();revealFilter163();if(!adminMode&&filter!=='hidden')badgeValue(d.unreadTotal||0);
    if(!d.capabilities?.inlineChatMetadata){await enrich('all',e);if(e===epoch)renderListRows();}
   }catch(x){if(e===epoch){$c('uzcListRows').innerHTML='<div class="uzc-empty"><p>\u0421\u043f\u0438\u0441\u043e\u043a \u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043a\u043d\u043e\u043f\u043a\u0443 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f \u0432\u0432\u0435\u0440\u0445\u0443.</p></div>';fail(x);}}finally{if(e===epoch)scheduleSync(4000);}
  }
@@ -29903,10 +30183,10 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
   for(const u of previewURLs)URL.revokeObjectURL(u);previewURLs=[];const box=$c('uzcAttachments');box.replaceChildren();box.hidden=!photosSelected.length;
   photosSelected.forEach((f,i)=>{const u=URL.createObjectURL(f);previewURLs.push(u);const item=document.createElement('div');item.className='uzc-attachment';item.innerHTML=`<img src="${u}" alt="${esc(f.name)}"><button type="button" aria-label="\u0423\u0431\u0440\u0430\u0442\u044c \u0444\u043e\u0442\u043e ${i+1}" ${busy?'disabled':''}>${icon('close')}</button>`;item.querySelector('button').onclick=()=>{if(busy)return;photosSelected.splice(i,1);saveDraft();previewPhotos();};box.append(item);});
  }
- function composer(){const stay=nearBottom();const t=$c('uzcText'),len=Array.from(t.value).length;$c('uzcTextCount').textContent=len.toLocaleString('ru-RU')+' / 1 000';$c('uzcTextCount').classList.toggle('over-limit',len>1000);t.style.height='auto';t.style.height=Math.min(120,Math.max(44,t.scrollHeight))+'px';$c('uzcDraftLabel').hidden=!attempt;$c('uzcDraftLabel').textContent=attempt?'\u041f\u0440\u0438 \u043f\u043e\u0432\u0442\u043e\u0440\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u0442\u0430 \u0436\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0430. \u041d\u0435 \u043c\u0435\u043d\u044f\u0439\u0442\u0435 \u0442\u0435\u043a\u0441\u0442 \u0438 \u0444\u043e\u0442\u043e \u0434\u043e \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u0430.':'';if(stay)requestAnimationFrame(()=>{if(currentPageId()==='chats')$c('uzcScroll').scrollTop=$c('uzcScroll').scrollHeight;});}
+ function composer(){const stay=nearBottom();const t=$c('uzcText'),len=Array.from(t.value).length;$c('uzcTextCount').parentElement.hidden=len<800;$c('uzcTextCount').textContent=len.toLocaleString('ru-RU')+' / 1 000';$c('uzcTextCount').classList.toggle('over-limit',len>1000);t.style.height='auto';t.style.height=Math.min(120,Math.max(44,t.scrollHeight))+'px';$c('uzcDraftLabel').hidden=!attempt;$c('uzcDraftLabel').textContent=attempt?tr163('При повторе используется та же попытка. Не меняйте текст и фото до результата.','Qayta yuborishda matn va suratlarni o‘zgartirmang.'):'';const e=epoch;if(stay)requestAnimationFrame(()=>{if(e===epoch&&currentPageId()==='chats')$c('uzcScroll').scrollTop=$c('uzcScroll').scrollHeight;});}
  function restoreDraft(){const d=drafts.get(scope());$c('uzcText').value=d?.text||'';photosSelected=[];attempt=d?.attempt?.files?.length?null:(d?.attempt||null);$c('uzcPhotos').value='';$c('uzcNewAttempt').hidden=!attempt;previewPhotos();composer();}
- function quickReplies(kind,role='buyer'){const root=$c('uzcQuickReplies'),key=String(chat?.id||'draft:'+startListing),changed=root.dataset.ws38Chat!==key||root.dataset.st19Role!==role;root.replaceChildren();root.dataset.st19Role=role;root.dataset.ws38Chat=key;if(changed||!root.dataset.st19Scope)root.dataset.st19Scope=crypto.randomUUID();if(kind!=='r')return;for(const text of (role==='seller'?['\u0414\u0430, \u0432 \u043d\u0430\u043b\u0438\u0447\u0438\u0438','\u041c\u043e\u0433\u0443 \u0443\u0442\u043e\u0447\u043d\u0438\u0442\u044c \u0437\u0430\u043c\u0435\u0440\u044b','\u041a\u043e\u0433\u0434\u0430 \u0443\u0434\u043e\u0431\u043d\u043e \u0432\u0441\u0442\u0440\u0435\u0442\u0438\u0442\u044c\u0441\u044f?','\u0413\u043e\u0442\u043e\u0432 \u043e\u0431\u0441\u0443\u0434\u0438\u0442\u044c \u0443\u0441\u043b\u043e\u0432\u0438\u044f']:['\u0422\u043e\u0432\u0430\u0440 \u0430\u043a\u0442\u0443\u0430\u043b\u0435\u043d?','\u041c\u043e\u0436\u043d\u043e \u0437\u0430\u043c\u0435\u0440\u044b?','\u041a\u0430\u043a\u043e\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435?','\u041c\u043e\u0436\u043d\u043e \u043f\u0440\u0438\u043c\u0435\u0440\u0438\u0442\u044c?'])){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{if(busy)return;$c('uzcText').value=text;composer();saveDraft();$c('uzcText').focus();};root.append(b);}window.SellerTools19?.attachReplies(root,kind,role);}
- function openDetails(){detailsFocus=document.activeElement;$c('uzcDetails').hidden=false;$c('uzcDetailsClose').focus({preventScroll:true});}
+ function quickReplies(kind,role='buyer'){const root=$c('uzcQuickReplies'),key=String(chat?.id||'draft:'+startListing),changed=root.dataset.ws38Chat!==key||root.dataset.st19Role!==role;root.replaceChildren();root.dataset.st19Role=role;root.dataset.ws38Chat=key;if(changed||!root.dataset.st19Scope)root.dataset.st19Scope=crypto.randomUUID();if(kind!=='r')return;for(const text of (role==='seller'?[tr163('Да, в наличии','Ha, bor'),tr163('Могу уточнить замеры','O‘lchamini aniqlayman'),tr163('Когда удобно встретиться?','Qachon uchrashamiz?'),tr163('Готов обсудить условия','Shartlarni kelishamiz')]:[tr163('Товар актуален?','Hali sotilmadimi?'),tr163('Можно замеры?','O‘lchamlari qanday?'),tr163('Какое состояние?','Holati qanday?'),tr163('Можно примерить?','Kiyib ko‘rsam bo‘ladimi?')])){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{if(busy)return;$c('uzcText').value=text;composer();saveDraft();$c('uzcText').focus();};root.append(b);}window.SellerTools19?.attachReplies(root,kind,role);}
+ function openDetails(){detailsFocus=document.activeElement;$c('uzcDetails').hidden=false;$c('uzcDetails').querySelector('.uzc-sheet').scrollTop=0;$c('uzcDetailsClose').focus({preventScroll:true});}
  const row=(label,value)=>`<div class="uzc-info-row"><span>${esc(label)}</span><b>${esc(value??'\u2014')}</b></div>`;
  function productCard({title,price,priceType='fixed',image,subtitle='',status='',action='\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0437\u0430\u044f\u0432\u043a\u0443',draft=false}){
   return `<div class="uzc-product"><button type="button" class="uzc-product-main" ${draft?'data-uzc-draft-product':'data-uzc-details'}><span class="uzc-product-img">${icon('box')}${safeImage(image)?`<img src="${esc(safeImage(image))}" alt="">`:''}</span><span class="uzc-product-copy"><b>${esc(title||'\u0422\u043e\u0432\u0430\u0440')}</b>${subtitle?`<small>${esc(subtitle)}</small>`:''}${price!=null?`<strong>${esc(window.UzbPriceType?.agreed({priceType},price)||cash(price))}</strong>`:''}</span>${status?`<span class="d26-order-pill">${esc(status)}</span>`:draft?'':icon('chevron')}</button>${draft?'':`<button type="button" class="uzc-open-details" data-uzc-details>${icon('request')} ${esc(action)}</button>`}</div>`;
@@ -29962,6 +30242,8 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  };
 
  function detail(c){$c('chats').classList.toggle('is-support',c.kind==='support'&&!adminMode);$c('uzcDetails').classList.toggle('is-support',c.kind==='support'&&!adminMode);if(Array.isArray(c.priceEvents)){for(const event of c.priceEvents)journalEvents.set(Number(event.messageId),event);c.priceEvents=[...journalEvents.values()];}
+  $c('c3More').hidden=adminMode||!c.kind;
+  if(c.status==='closed'&&offerDialog.open)offerDialog.close();
   sellerOfferPanel(c);
   $c('uzcConversation').dataset.ac13ChatId=c?.id||'';
   if(adminMode&&c.kind==='r')return fail({code:'ADMIN_CHAT_SCOPE'});
@@ -29970,13 +30252,13 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
   if(c.kind==='r')$c('uzcHeaderCaption').textContent=productCardCopyV12(m.isSeller?'Покупатель · ':'Продавец · ',m.isSeller?'Xaridor · ':'Sotuvchi · ')+(c.request?.number||c.number||'');
   if(c.kind==='support'&&!adminMode)$c('uzcHeaderCaption').textContent=productCardCopyV12('Команда UZBEK','UZBEK jamoasi');
   const av=$c('uzcHeaderAvatar');delete av.dataset.peerLoaded;delete av.dataset.peerLoading;av.className='uzc-avatar'+(m.official?' official':'');av.innerHTML=c.kind==='support'?supportAvatar():`<span>${esc(m.official?'UZBEK':initials(m.name))}</span>${safeImage(m.avatar)?`<img src="${esc(safeImage(m.avatar))}" alt="">`:''}`;if(c.kind==='r'){av.dataset.peerChat=c.id;av.querySelectorAll('img').forEach(i=>i.remove());}else{delete av.dataset.peerChat;delete av.dataset.peerLoaded;delete av.dataset.peerLoading;}imageFallbacks(av.parentElement);hydratePeerAvatars(av.parentElement);
-  const closed=c.status==='closed';$c('uzcStatus').textContent=closed?'\u0417\u0430\u043a\u0440\u044b\u0442\u0430':'\u041e\u0442\u043a\u0440\u044b\u0442\u0430';$c('uzcStatus').classList.toggle('closed',closed);if(c.kind==='ur')$c('uzcStatus').textContent=c.order?.payment?.shippingLabel||({new:'Новый',confirmed:'Подтверждён',shipping:'В доставке',completed:'Завершён',cancelled:'Отменён'})[c.order?.status]||'Заказ';$c('uzcForm').hidden=closed;$c('uzcClosed').hidden=!closed;$c('uzcClosed').textContent=closed?'\u041f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0430 \u0437\u0430\u043a\u0440\u044b\u0442\u0430. \u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0430, \u043d\u043e\u0432\u044b\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b.':'';
-  $c('uzcDetailsTitle').textContent=c.kind==='r'?'\u0417\u0430\u044f\u0432\u043a\u0430':c.kind==='ur'?'\u0417\u0430\u043a\u0430\u0437':'\u041f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430';quickReplies(c.kind,c.request&&String(c.request.sellerTelegramId||c.request.seller_telegram_id||'')===String(currentTelegramIdV108())?'seller':'buyer');
+  const closed=c.status==='closed';$c('uzcStatus').textContent=closed?tr163('Закрыта','Yopilgan'):tr163('Открыта','Ochiq');$c('uzcStatus').classList.toggle('closed',closed);if(c.kind==='ur')$c('uzcStatus').textContent=c.order?.payment?.shippingLabel||({new:'Новый',confirmed:'Подтверждён',shipping:'В доставке',completed:'Завершён',cancelled:'Отменён'})[c.order?.status]||'Заказ';$c('uzcForm').hidden=closed;$c('uzcClosed').hidden=!closed;$c('uzcClosed').textContent=closed?tr163('Переписка закрыта. История сохранена, новые сообщения недоступны.','Suhbat yopildi. Yozishmalar saqlandi. Yangi xabar yuborib bo‘lmaydi.'):'';
+  $c('uzcDetailsTitle').textContent=c.kind==='r'?tr163('Заявка','So‘rov'):c.kind==='ur'?tr163('Заказ','Buyurtma'):tr163('Поддержка','Yordam');quickReplies(c.kind,c.request&&String(c.request.sellerTelegramId||c.request.seller_telegram_id||'')===String(currentTelegramIdV108())?'seller':'buyer');
   const info=$c('uzcInfo'),context=$c('uzcProductCard');info.replaceChildren();
   if(c.request){const r=c.request;context.innerHTML=productCard({title:r.title||m.subtitle,price:r.price,priceType:r.priceType||r.price_type||m.product?.priceType||m.product?.price_type||"fixed",image:m.image,subtitle:c.priceAgreement?'Согласованная цена':[m.product?.size,m.product?.color,m.product?.condition].filter(Boolean).join(' · ')});info.innerHTML=productCard({title:r.title||m.subtitle,price:r.price,priceType:r.priceType||r.price_type||m.product?.priceType||m.product?.price_type||"fixed",image:m.image,action:'\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0432 \u0447\u0430\u0442'})+`<div class="uzc-info-box">${row('\u041d\u043e\u043c\u0435\u0440 \u0437\u0430\u044f\u0432\u043a\u0438',r.number)}${row('\u0421\u043e\u0437\u0434\u0430\u043d\u0430',timeLabel(c.createdAt,true))}${row('\u041f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044c',r.buyerName)}${row('\u041f\u0440\u043e\u0434\u0430\u0432\u0435\u0446',r.sellerName)}${row('\u0421\u0442\u0430\u0442\u0443\u0441',closed?'\u0417\u0430\u043a\u0440\u044b\u0442\u0430':'\u041e\u0442\u043a\u0440\u044b\u0442\u0430')}</div><p class="uzc-info-note">\u041e\u043f\u043b\u0430\u0442\u0443 \u0438 \u043f\u0435\u0440\u0435\u0434\u0430\u0447\u0443 \u0442\u043e\u0432\u0430\u0440\u0430 \u043f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044c \u0438 \u043f\u0440\u043e\u0434\u0430\u0432\u0435\u0446 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u044b\u0432\u0430\u044e\u0442 \u043d\u0430\u043f\u0440\u044f\u043c\u0443\u044e. \u0417\u0430\u043a\u0440\u044b\u0442\u0438\u0435 \u0431\u0435\u0437 \u0441\u0434\u0435\u043b\u043a\u0438 \u043d\u0435 \u0437\u0430\u0441\u0447\u0438\u0442\u044b\u0432\u0430\u0435\u0442 \u043f\u043e\u043a\u0443\u043f\u043a\u0443 \u0438\u043b\u0438 \u043f\u0440\u043e\u0434\u0430\u0436\u0443.</p>`;}
-  else if(c.order){const o=c.order,items=Array.isArray(o.items)?o.items:[],meta=metadata.get(c.id)||{};context.innerHTML=productCard({title:o.number,price:o.total,status:adminMode?'':o.payment?.label||o.payment?.shippingLabel||'',image:items[0]?.imageUrl||items[0]?.image||items[0]?.image_url,subtitle:items.length+' '+(items.length===1?'\u043f\u043e\u0437\u0438\u0446\u0438\u044f':'\u043f\u043e\u0437\u0438\u0446\u0438\u0438'),action:'\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0437\u0430\u043a\u0430\u0437'});info.innerHTML=`<div class="uzc-info-box">${row('\u041d\u043e\u043c\u0435\u0440 \u0437\u0430\u043a\u0430\u0437\u0430',o.number)}${row('\u0421\u0442\u0430\u0442\u0443\u0441 \u0437\u0430\u043a\u0430\u0437\u0430',o.payment?.shippingLabel||({new:'\u041d\u043e\u0432\u044b\u0439',confirmed:'\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d',shipping:'\u0412 \u0434\u043e\u0441\u0442\u0430\u0432\u043a\u0435',completed:'\u0417\u0430\u0432\u0435\u0440\u0448\u0451\u043d',cancelled:'\u041e\u0442\u043c\u0435\u043d\u0451\u043d'})[o.status]||o.status)}${adminMode?row('Покупатель',o.buyerId||meta.telegram_id||'—'):''}${row('\u0418\u0442\u043e\u0433\u043e',cash(o.total))}</div>`+items.map(i=>`<div class="uzc-info-box">${row('\u0422\u043e\u0432\u0430\u0440',i.name||i.title)}${row('\u0426\u0432\u0435\u0442',i.color||'\u2014')}${row('\u0420\u0430\u0437\u043c\u0435\u0440',i.size||'\u2014')}${row('\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e',Number(i.quantity||i.qty||1))}</div>`).join('');if(o.payment){info.innerHTML+=`<div class="uzc-info-box">${row('\u041e\u043f\u043b\u0430\u0442\u0430',o.payment.label)}${row('\u041f\u0440\u0435\u0434\u043e\u043f\u043b\u0430\u0442\u0430',cash(o.payment.deposit))}${row('\u041e\u0441\u0442\u0430\u0442\u043e\u043a',o.payment.balance_paid?'\u041e\u043f\u043b\u0430\u0447\u0435\u043d':o.payment.balance==null?'\u041f\u043e\u0441\u043b\u0435 \u0440\u0430\u0441\u0447\u0451\u0442\u0430 \u043a\u0430\u0440\u0433\u043e':cash(o.payment.balance))}</div>`;}if(o.cargo){const x=o.cargo;info.innerHTML+=`<div class="uzc-info-box">${row('\u041a\u0430\u0440\u0433\u043e',x.nameRu||x.nameUz||x.code)}${x.minDays!=null?row('\u0421\u0440\u043e\u043a',x.minDays+'\u2013'+x.maxDays+' \u0434\u043d\u0435\u0439'):''}${x.rateCents!=null?row('\u0422\u0430\u0440\u0438\u0444','$'+(x.rateCents/100).toFixed(2)+'/\u043a\u0433'):''}</div>`;}info.innerHTML+='<p class="uzc-info-note">\u0417\u0430\u043a\u0440\u044b\u0442\u0438\u0435 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0438 \u043d\u0435 \u043e\u0442\u043c\u0435\u043d\u044f\u0435\u0442 \u0437\u0430\u043a\u0430\u0437 \u0438 \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442 \u0435\u0433\u043e \u0441\u0442\u0430\u0442\u0443\u0441.</p>';}
+  else if(c.order){const o=c.order,items=Array.isArray(o.items)?o.items:[],meta=metadata.get(c.id)||{};context.innerHTML=productCard({title:o.number,price:o.total,status:adminMode?'':o.payment?.label||o.payment?.shippingLabel||'',image:items[0]?.imageUrl||items[0]?.image||items[0]?.image_url,subtitle:items.length+' '+(items.length===1?'позиция':'позиции'),action:tr163('Открыть заказ','Buyurtma')});info.innerHTML=`<div class="uzc-info-box">${row('Номер заказа',o.number)}${row('Статус заказа',o.payment?.shippingLabel||({new:'Новый',confirmed:'Подтверждён',shipping:'В доставке',completed:'Завершён',cancelled:'Отменён'})[o.status]||o.status)}${adminMode?row('Покупатель',o.buyerId||meta.telegram_id||'—'):''}${row('Итого',cash(o.total))}</div>`+items.map(i=>`<div class="uzc-info-box">${row('Товар',i.name||i.title)}${row('Цвет',i.color||'—')}${row('Размер',i.size||'—')}${row('Количество',Number(i.quantity||i.qty||1))}</div>`).join('');if(o.payment){info.innerHTML+=`<div class="uzc-info-box">${row('Оплата',o.payment.label)}${row('Предоплата',cash(o.payment.deposit))}${row('Остаток',o.payment.balance_paid?'Оплачен':o.payment.balance==null?'После расчёта карго':cash(o.payment.balance))}</div>`;}if(o.cargo){const x=o.cargo;info.innerHTML+=`<div class="uzc-info-box">${row('Карго',x.nameRu||x.nameUz||x.code)}${x.minDays!=null?row('Срок',x.minDays+'–'+x.maxDays+' дней'):''}${x.rateCents!=null?row('Тариф','$'+(x.rateCents/100).toFixed(2)+'/кг'):''}</div>`;}info.innerHTML+='<p class="uzc-info-note">Закрытие переписки не отменяет заказ и не меняет его статус.</p>';}
   else{context.innerHTML=`<div class="uzc-product v3-support-context"><button class="uzc-open-details" type="button" data-uzc-details>${icon('request')} <span data-no-i18n data-v3-uz="Boshqa aloqa usullari">Другие способы связи</span>${icon('chevron')}</button></div>`;info.innerHTML=supportInfo(closed);}
-  if(c.kind==='ur'&&c.order?.payment&&(adminMode||c.viewerIsStaff)&&String(c.order.payment.label||'').includes('Провер')){const b=document.createElement('button');b.type='button';b.className='uzc-open-details';b.textContent='Проверить чек';b.onclick=()=>window.UzrPay15?.receipts(c.order.id,true);context.append(b);}
+  if(c.kind==='ur'&&c.order?.payment&&adminMode&&c.viewerIsStaff===true&&String(c.order.payment.label||'').includes('Провер')){const b=document.createElement('button');b.type='button';b.className='uzc-open-details';b.textContent=tr163('Проверить чек','Chekni tekshirish');b.onclick=()=>window.UzrPay15?.receipts(c.order.id,true);context.append(b);}
 
   if(c.kind==='ur'&&c.order){
    const surface=context.querySelector('.uzc-product');surface?.classList.add('c3-order-context');
@@ -29984,15 +30266,15 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
   }
   $c('swOfferShortcut')?.remove();
   if(c.kind==='r'&&c.status==='open'&&window.UzbPriceType?.type(c.request)!=='free'){
-   const offer=document.createElement('button');offer.type='button';offer.id='swOfferShortcut';offer.title='Предложить цену';offer.setAttribute('aria-label','Предложить цену');offer.innerHTML="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m20 12-8 8a2 2 0 0 1-2.8 0L3 13.8V3h10.8L20 9.2a2 2 0 0 1 0 2.8Z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1\"/></svg>"+'<span>'+productCardCopyV12('Предложить цену','Narx taklif qilish')+'</span>';
+   const offer=document.createElement('button');offer.type='button';offer.id='swOfferShortcut';offer.title=tr163('Предложить цену','Narx taklif qilish');offer.setAttribute('aria-label',offer.title);offer.innerHTML="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m20 12-8 8a2 2 0 0 1-2.8 0L3 13.8V3h10.8L20 9.2a2 2 0 0 1 0 2.8Z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1\"/></svg>"+'<span>'+productCardCopyV12('Предложить цену','Narx taklif qilish')+'</span>';
    const seller=String(c.request?.sellerTelegramId)===String(currentTelegramIdV108());const product=productBy(c.request?.listingId);
    if((!seller&&product)||(seller&&$c('uzcSellerOffers').querySelector('[data-seller-create]'))){offer.onclick=()=>seller?$c('uzcSellerOffers').querySelector('[data-seller-create]')?.click():window.UzrOffers14.propose(product);$c('ws39ChatActions').append(offer)}
   }
   window.UzrProfiles12?.wireChat(c);
   wireContext();imageFallbacks(info);const actions=$c('uzcActions');actions.replaceChildren();
   const button=(label,fn,type='')=>{const b=document.createElement('button');b.type='button';b.className=type;b.textContent=label;b.onclick=fn;actions.append(b);};
-  if(c.request&&!adminMode)button('Быстрые ответы',()=>{closeDetails();const q=$c('uzcQuickReplies'),saved=q.querySelector('[data-st38-quick]');if(saved)saved.click();else q.dataset.c3Open=String(q.dataset.c3Open!=='true');});
-  if(c.request){button('\u0421\u0434\u0435\u043b\u043a\u0430 \u0438 \u043e\u0446\u0435\u043d\u043a\u0430',()=>{closeDetails();window.UzrResale120?.openDeal(c.request.id);},'primary');if(!closed)button('\u0417\u0430\u043a\u0440\u044b\u0442\u044c \u0437\u0430\u044f\u0432\u043a\u0443 \u0431\u0435\u0437 \u0441\u0434\u0435\u043b\u043a\u0438',async()=>{if(!confirm('\u0417\u0430\u043a\u0440\u044b\u0442\u044c \u0437\u0430\u044f\u0432\u043a\u0443 \u0431\u0435\u0437 \u0441\u0434\u0435\u043b\u043a\u0438? \u041f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0430 \u0441\u0442\u0430\u043d\u0435\u0442 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u0447\u0442\u0435\u043d\u0438\u044f.'))return;try{await api('/contact-requests/close',{requestId:c.request.id});await refresh();}catch(x){fail(x);}},'danger');}
+  if(c.request&&!adminMode&&!closed)button(tr163('Быстрые ответы','Tezkor javoblar'),()=>{closeDetails();const q=$c('uzcQuickReplies'),saved=q.querySelector('[data-st38-quick]');if(saved)saved.click();else q.dataset.c3Open=String(q.dataset.c3Open!=='true');});
+  if(c.request){button(tr163('Сделка и оценка','Bitim va baho'),()=>{closeDetails();window.UzrResale120?.openDeal(c.request.id);},'primary');if(!closed)button(tr163('Закрыть заявку без сделки','Bitimsiz yopish'),async()=>{if(!confirm('Закрыть заявку без сделки? Переписка станет доступна только для чтения.'))return;try{await api('/contact-requests/close',{requestId:c.request.id});await refresh();}catch(x){fail(x);}},'danger');}
   if(c.kind==='ur'&&c.order)button(adminMode?'\u041e\u043f\u043b\u0430\u0442\u0430, \u0447\u0435\u043a\u0438 \u0438 \u0434\u043e\u0441\u0442\u0430\u0432\u043a\u0430':'\u041e\u043f\u043b\u0430\u0442\u0430 \u0438 \u0441\u0442\u0430\u0442\u0443\u0441 \u0437\u0430\u043a\u0430\u0437\u0430',()=>{closeDetails();window.UzrPay15?.open(c.order.id,adminMode);},'primary');
   if(adminMode&&c.kind==='ur'&&visibilityReady)button(c.hidden?'\u0412\u0435\u0440\u043d\u0443\u0442\u044c \u0432 \u043c\u043e\u0439 \u0441\u043f\u0438\u0441\u043e\u043a':'\u0423\u0431\u0440\u0430\u0442\u044c \u0438\u0437 \u043c\u043e\u0435\u0433\u043e \u0441\u043f\u0438\u0441\u043a\u0430',async()=>{
    if(!confirm(c.hidden?'\u0412\u0435\u0440\u043d\u0443\u0442\u044c \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0443 \u0432 \u0432\u0430\u0448 \u0441\u043f\u0438\u0441\u043e\u043a?':'\u0423\u0431\u0440\u0430\u0442\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u0438\u0437 \u0432\u0430\u0448\u0435\u0433\u043e \u0441\u043f\u0438\u0441\u043a\u0430? \u0417\u0430\u043a\u0430\u0437 \u0438 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0442\u0441\u044f. \u041d\u043e\u0432\u043e\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0432\u0435\u0440\u043d\u0451\u0442 \u0447\u0430\u0442 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438.'))return;
@@ -30022,26 +30304,45 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  }
  function readStatus(m){const read=!!m.readBy?.length;return '<span class="c3-read" aria-label="'+(read?'Прочитано':'Сохранено')+'"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="m2 8 4 4L16 2"/>'+(read?'<path d="m10 11 2 2L23 2"/>':'')+'</svg></span>';}
  async function draw({bottom=false,older=false}={}){
-  const root=$c('uzcMessages'),scroll=$c('uzcScroll'),oldH=scroll.scrollHeight,oldY=scroll.scrollTop,stay=nearBottom(),e=epoch,me=String(currentTelegramIdV108());
-  const records=[...messages.values()].sort((a,b)=>Number(a.createdMs)-Number(b.createdMs)||a.id-b.id),signature=JSON.stringify([records.map(m=>[m.id,m.text,m.readBy,m.attachments?.map(a=>a.id)]),chat?.buyerOffers,chat?.priceEvents]);
+  const log=$c('uzcMessages');let root=log;const scroll=$c('uzcScroll'),oldH=scroll.scrollHeight,oldY=scroll.scrollTop,stay=nearBottom(),e=epoch,me=String(currentTelegramIdV108());
+  const records=[...messages.values()].sort((a,b)=>Number(a.createdMs)-Number(b.createdMs)||a.id-b.id),signature=JSON.stringify([chat?.kind,chat?.status,records.map(m=>[m.id,m.text,m.senderId,m.createdMs,m.orderEvent,m.priceEvent,m.dealEvent,m.legacy,m.readBy,m.attachments?.map(a=>a.id)]),chat?.buyerOffers,chat?.priceEvents]);
   $c('uzcOlder').hidden=!oldest;
   if(root.dataset.signature===signature){if(bottom)scroll.scrollTop=scroll.scrollHeight;return;}
-  root.dataset.signature=signature;root.replaceChildren();let previousDay='';
-  if(!records.length)root.innerHTML=`<div class="uzc-empty">${icon('chat')}<b>${startListing?'\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u0440\u0430\u0437\u0433\u043e\u0432\u043e\u0440':'\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439 \u043f\u043e\u043a\u0430 \u043d\u0435\u0442'}</b><p>${startListing?'\u041d\u0430\u043f\u0438\u0448\u0438\u0442\u0435 \u043f\u0440\u043e\u0434\u0430\u0432\u0446\u0443. \u0417\u0430\u044f\u0432\u043a\u0430 \u043f\u043e\u044f\u0432\u0438\u0442\u0441\u044f \u043f\u043e\u0441\u043b\u0435 \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0438 \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f.':'\u0417\u0434\u0435\u0441\u044c \u0431\u0443\u0434\u0435\u0442 \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u0432\u0430\u0448\u0435\u0439 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0438.'}</p></div>`;
+  root.dataset.signature=signature;
+  const focused=document.activeElement?.closest('.journal-counter')?.closest('[data-journal-id]');
+  const keep=focused&&log.contains(focused)&&chat?.priceEvents?.some(v=>
+   focused.dataset.counterKey===JSON.stringify([chat.id,v.source,v.offerId,v.messageId,v.revision])&&
+   chat.status==='open'&&v.state==='pending'&&v.source==='buyer'&&v.stage==='initial'&&String(v.recipientId)===me);
+  const focusTop=keep?focused.getBoundingClientRect().top:0;
+  if(keep)root=document.createElement('div');else log.replaceChildren();let previousDay='';
+  if(!records.length)root.innerHTML=`<div class="uzc-empty">${icon('chat')}<b>${startListing?tr163('Начните разговор','Suhbatni boshlang'):tr163('Сообщений пока нет','Hozircha xabarlar yo‘q')}</b><p>${startListing?tr163('Напишите продавцу. Заявка появится после отправки первого сообщения.','Sotuvchiga yozing. Birinchi xabardan keyin so‘rov yaratiladi.'):tr163('Здесь будет история вашей переписки.','Bu yerda yozishmalaringiz ko‘rinadi.')}</p></div>`;
   if(!records.length&&chat?.kind==='support'&&chat.status!=='closed')root.innerHTML=`<div class="uzc-empty uzc-support-empty"><span class="uzc-support-empty-icon">${icon('support')}</span><b>${productCardCopyV12('Чем помочь?','Qanday yordam beraylik?')}</b><p>${productCardCopyV12('Вопрос о товаре, заказе или приложении - напишите нам здесь.','Mahsulot, buyurtma yoki ilova haqida savolingizni shu yerga yozing.')}</p></div>`;
   const paidOffers=new Map((chat?.buyerOffers||[]).map(o=>[Number(o.messageId),o]));
   const priceEvents=new Map((chat?.priceEvents||[]).map(o=>[Number(o.messageId),o]));
   for(const m of records){const day=dayLabel(m.createdMs);if(day!==previousDay){const sep=document.createElement('div');sep.className='uzc-day';sep.textContent=day;root.append(sep);previousDay=day;}
    if(priceEvents.has(Number(m.id))&&window.ChatOfferTimeline){root.insertAdjacentHTML('beforeend',window.ChatOfferTimeline.card(priceEvents.get(Number(m.id)),chat));continue;}
    if(paidOffers.has(Number(m.id))&&window.PaidOfferChatStage1){root.insertAdjacentHTML('beforeend',window.PaidOfferChatStage1.card(paidOffers.get(Number(m.id)),chat));continue;}
-   if(m.priceEvent){const a=document.createElement('article');a.className='poc1-offer-update';a.innerHTML='<p>'+esc(m.text)+'</p><time>'+esc(timeLabel(m.createdMs))+'</time>';root.append(a);continue;}
+   if(m.priceEvent||m.dealEvent){const a=document.createElement('article');a.className='poc1-offer-update';a.innerHTML='<p>'+esc(m.text)+'</p><time>'+esc(timeLabel(m.createdMs))+'</time>';root.append(a);continue;}
    const mine=String(m.senderId)===me,a=document.createElement('article');a.className='uzc-message'+(mine&&!m.orderEvent?' mine':'')+(m.orderEvent?' order-update':'');a.dataset.messageId=String(m.id);const attachments=Array.isArray(m.attachments)?m.attachments:[];
-   a.innerHTML=`${m.orderEvent?'<span class="order-update-label">UZBEK · ЗАКАЗ</span>':''}${m.text?`<p>${esc(m.text)}</p>`:''}${attachments.length?`<div class="uzc-msg-photos${attachments.length===1?' single':''}">${attachments.map(p=>`<button class="uzc-msg-photo" type="button" aria-label="\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0444\u043e\u0442\u043e"><img data-uzc-photo="${esc(p.id)}" alt="\u0424\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u044f \u0438\u0437 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0438"></button>`).join('')}</div>`:''}<div class="uzc-message-meta"><time>${esc(timeLabel(m.createdMs))}</time>${m.legacy?'<span>\u0418\u0441\u0445\u043e\u0434\u043d\u0430\u044f \u0437\u0430\u044f\u0432\u043a\u0430</span>':mine?`${readStatus(m)}`:''}</div>`;
+   if(m.text&&!m.orderEvent&&!m.legacy&&!attachments.length)a.classList.add('text163');
+   const orderPrefix=m.orderEvent&&chat?.order?.number?chat.order.number+'\n\n':'';
+   const bodyText=orderPrefix&&m.text?.startsWith(orderPrefix)?m.text.slice(orderPrefix.length):m.text;
+   a.innerHTML=`${m.orderEvent?'<span class="order-update-label">UZBEK · ЗАКАЗ</span>':''}${bodyText?`<p>${esc(bodyText)}</p>`:''}${attachments.length?`<div class="uzc-msg-photos${attachments.length===1?' single':''}">${attachments.map(p=>`<button class="uzc-msg-photo" type="button" aria-label="\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0444\u043e\u0442\u043e"><img data-uzc-photo="${esc(p.id)}" alt="\u0424\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u044f \u0438\u0437 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0438"></button>`).join('')}</div>`:''}<div class="uzc-message-meta"><time>${esc(timeLabel(m.createdMs))}</time>${m.orderEvent?'':m.legacy?'<span>\u0418\u0441\u0445\u043e\u0434\u043d\u0430\u044f \u0437\u0430\u044f\u0432\u043a\u0430</span>':mine?`${readStatus(m)}`:''}</div>`;
    a.querySelectorAll('.uzc-msg-photo').forEach(btn=>btn.onclick=()=>{const img=btn.querySelector('img');if(!img?.src){loadPhotos(root,e);return;}$c('uzcPhotoLarge').src=img.src;$c('uzcPhotoViewer').hidden=false;$c('uzcPhotoClose').focus();});root.append(a);
+  }
+  if(keep){
+   const nodes=Array.from(root.childNodes),slot=nodes.findIndex(n=>n.dataset?.journalId===focused.dataset.journalId&&n.querySelector('[data-journal-action="counter"]'));
+   if(slot>=0){
+    for(const n of Array.from(log.childNodes))if(n!==focused)n.remove();
+    log.prepend(...nodes.slice(0,slot));log.append(...nodes.slice(slot+1));
+   }else log.replaceChildren(...nodes);
+   root=log;
   }
   $c('uzcOlder').hidden=!oldest;
   if(chat){window.PaidOfferChatStage1?.wire(root,chat,()=>refresh());window.ChatOfferTimeline?.wire(root,chat,()=>refresh());}
-  if(older)scroll.scrollTop=oldY+(scroll.scrollHeight-oldH);else if(bottom||stay)scroll.scrollTop=scroll.scrollHeight;
+  if(keep&&focused.isConnected)scroll.scrollTop+=focused.getBoundingClientRect().top-focusTop;
+  else if(older)scroll.scrollTop=oldY+(scroll.scrollHeight-oldH);else if(bottom||stay)scroll.scrollTop=scroll.scrollHeight;
+  if(!older&&(bottom||stay))chatViewAnchor={bottom:true,top:0};
   loadPhotos(root,e).catch(()=>{});
  }
  async function refresh(older=false,automatic=false){
@@ -30065,7 +30366,7 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  }
  async function start(p){
   if(busy||!p)return;const id=Number(p.listingId||String(p.id||'').replace(/^listing-/,''));if(!id)return;rememberList84();reset();adminMode=false;startListing=id;startProduct=p;go();mode(true);const e=epoch;
-  $c('uzcTitle').textContent=p.sellerName||'\u041f\u0440\u043e\u0434\u0430\u0432\u0435\u0446';$c('uzcHeaderCaption').textContent='\u041d\u043e\u0432\u0430\u044f \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u043a\u0430';$c('uzcHeaderAvatar').innerHTML=avatarHTML(p.sellerName||'\u041f\u0440\u043e\u0434\u0430\u0432\u0435\u0446').replace(/^<span class="uzc-avatar">|<\/span>$/g,'');$c('uzcList').hidden=true;$c('uzcConversation').hidden=false;$c('uzcBack').hidden=false;$c('uzcForm').hidden=false;$c('uzcClosed').hidden=true;$c('uzcOlder').hidden=true;$c('uzcActions').replaceChildren();$c('uzcMessages').dataset.signature='';$c('uzcProductCard').innerHTML=productCard({title:p.name||p.title,price:p.price,priceType:p.priceType||p.price_type||"fixed",image:p.image,draft:true});imageFallbacks($c('uzcProductCard'));restoreDraft();quickReplies('r');await draw({bottom:true});
+  $c('uzcTitle').textContent=p.sellerName||'Продавец';$c('uzcHeaderCaption').textContent=tr163('Новая переписка','Yangi suhbat');$c('uzcHeaderAvatar').innerHTML=avatarHTML(p.sellerName||'Продавец').replace(/^<span class="uzc-avatar">|<\/span>$/g,'');$c('uzcList').hidden=true;$c('uzcConversation').hidden=false;$c('uzcBack').hidden=false;$c('uzcForm').hidden=false;$c('uzcClosed').hidden=true;$c('uzcOlder').hidden=true;$c('uzcActions').replaceChildren();$c('uzcMessages').dataset.signature='';$c('uzcProductCard').innerHTML=productCard({title:p.name||p.title,price:p.price,priceType:p.priceType||p.price_type||"fixed",image:p.image,draft:true});imageFallbacks($c('uzcProductCard'));restoreDraft();quickReplies('r');await draw({bottom:true});
   try{const d=await api('/chats/r/preview?listingId='+id);if(e!==epoch||busy||attempt)return;if(d.chatId){const draft={text:$c('uzcText').value,photos:[...photosSelected],attempt};drafts.set(d.chatId,draft);await open(d.chatId);}}catch{/* Older Workers may not implement preview; first send still reuses an active R request. */}
  }
  async function support(){if(busy)return;const uid=String(currentTelegramIdV108()||'');if(!/^\d+$/.test(uid))return fail({code:'TELEGRAM_AUTH_REQUIRED'});await open('s_'+uid,false);}
@@ -30098,7 +30399,7 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  $c('uzcNewAttempt').onclick=()=>{if(!busy&&confirm('\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c \u043d\u043e\u0432\u044b\u0439 \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440? \u0415\u0441\u043b\u0438 \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0430\u044f \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0430 \u0431\u044b\u043b\u0430 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0430, \u044d\u0442\u043e \u0441\u043e\u0437\u0434\u0430\u0441\u0442 \u0435\u0449\u0451 \u043e\u0434\u043d\u043e \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435. \u041f\u0440\u0438 \u043e\u0431\u044b\u0447\u043d\u043e\u0439 \u043e\u0448\u0438\u0431\u043a\u0435 \u0441\u0435\u0442\u0438 \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u0440\u0435\u0436\u043d\u044e\u044e \u043f\u043e\u043f\u044b\u0442\u043a\u0443.')){attempt=null;$c('uzcNewAttempt').hidden=true;saveDraft();clearError();composer();}};
  $c('c3More').onclick=openDetails;
  $c('uzcBack').onclick=()=>{if(!chatBack84())backPage('home');};$c('uzcOlder').onclick=()=>refresh(true);$c('uzcRefresh').onclick=()=>chat?refresh():list(adminMode);
- $c('uzcSearchToggle').onclick=()=>{const b=$c('uzcSearchBox');if(!b)return;b.hidden=!b.hidden;if(!b.hidden)$c('uzcSearchInput').focus();};
+ $c('uzcSearchToggle').onclick=()=>{const b=$c('uzcSearchBox');if(b)searchBox163(b.hidden,true);};
  for(const [id,name] of Object.entries({uzcBack:'back',uzcRefresh:'refresh',uzcSearchToggle:'search',uzcAttach:'plus',uzcSend:'send',uzcDetailsClose:'close',uzcPhotoClose:'close'}))$c(id).innerHTML=icon(name);
  $c('chats').querySelectorAll('[data-uzc-close-details]').forEach(b=>b.onclick=closeDetails);$c('uzcPhotoClose').onclick=closePhoto;
  let readTimer; $c('uzcScroll').addEventListener('scroll',()=>{clearTimeout(readTimer);readTimer=setTimeout(readDisplayed,350);},{passive:true});
@@ -30112,7 +30413,7 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  if(adminBar){
   const b=document.createElement('button');b.type='button';b.className='admin-v89-nav-btn';b.dataset.uzcAdmin='true';b.innerHTML='<span>'+icon('chat')+'</span><b>\u0427\u0430\u0442\u044b</b>';b.onclick=e=>{e.preventDefault();e.stopPropagation();list(true);};adminBar.append(b);
   const dock=document.createElement('div');dock.id='uzcAdminDock';dock.className='uzc-admin-dock';dock.hidden=true;
-  for(const [key,label,symbol] of [['home','\u0413\u043b\u0430\u0432\u043d\u0430\u044f','dashboard'],['official','\u0422\u043e\u0432\u0430\u0440\u044b','box'],['orders','UR','request'],['requests','R','chat'],['cleanup','\u041e\u0447\u0438\u0441\u0442\u043a\u0430','trash'],['chats','\u0427\u0430\u0442\u044b','chat']]){
+  for(const [key,label,symbol] of [['home',tr163('Главная','Asosiy'),'dashboard'],['official',tr163('Товары','Tovarlar'),'box'],['orders','UR','request'],['requests','R','chat'],['cleanup',tr163('Очистка','Tozalash'),'trash'],['chats',tr163('Чаты','Chatlar'),'chat']]){
    const btn=document.createElement('button');btn.type='button';btn.dataset.uzcAdminTab=key;btn.innerHTML=icon(symbol)+'<span>'+label+'</span>';if(key==='chats')btn.setAttribute('aria-current','page');btn.onclick=()=>key==='chats'?list(true):backToAdmin(key);dock.append(btn);
   }
   $c('chats').append(dock);
@@ -30149,28 +30450,40 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  function viewport(){
   if(currentPageId()!=='chats')return;
   const v=window.visualViewport,root=$c('chats'),tg=window.Telegram?.WebApp;
-  const width=Math.round(window.innerWidth),height=Math.max(1,Number(v?.height)||Number(tg?.viewportHeight)||window.innerHeight);
+  const width=Math.round(window.innerWidth),visible=Number(v?.height)||window.innerHeight,telegramH=Number(tg?.viewportHeight)||0;
+  const typing=root.contains(document.activeElement)&&chatEditable();
+  const keyboardMode=typing||root.classList.contains('is-keyboard');
+  const height=Math.max(1,keyboardMode&&telegramH>0?Math.min(visible,telegramH):visible);
   const top=Math.max(0,Number(v?.offsetTop)||0),scale=Number(v?.scale)||1;
   const orientationChanged=chatViewWidth&&Math.abs(width-chatViewWidth)>40;
   if(!chatClosedHeight||orientationChanged){chatClosedHeight=orientationChanged?height:Math.max(height,Number(tg?.viewportStableHeight)||0);chatViewWidth=width;chatSafeTop=0;}
   if(height>chatClosedHeight)chatClosedHeight=height;
-  const keyboard=root.classList.contains('is-thread')&&scale<1.08&&chatClosedHeight-height>100;
+  const keyboard=keyboardMode&&scale<1.08&&chatClosedHeight-height>100;
   const style=getComputedStyle(document.documentElement),cssTop=parseFloat(style.getPropertyValue('--uzr-effective-t'))||0;
   const nativeTop=(Number(tg?.safeAreaInset?.top)||0)+(Number(tg?.contentSafeAreaInset?.top)||0);
   const full=document.documentElement.dataset.uzrFullscreen==='yes'&&document.documentElement.dataset.uzrNative==='mobile';
   const portrait=width<(Number(screen.height)||chatClosedHeight);
   const safe=Math.max(cssTop,nativeTop,full?(portrait?(String(tg?.platform)==='ios'?112:96):64):0);
   if(!keyboard||!chatSafeTop||orientationChanged)chatSafeTop=safe;
-  const signature=[height.toFixed(2),top.toFixed(2),chatSafeTop,keyboard].join(':');
+  const signature=[width,height.toFixed(2),top.toFixed(2),chatSafeTop,keyboard].join(':');
   if(signature===chatViewSignature)return;
   // Apply geometry and restore the reading position together. A second frame
   // must not capture the temporary scroll position created by the resize.
   chatViewportApplying=true;
   root.classList.toggle('is-keyboard',keyboard);
+  const room=height-chatSafeTop;
+  root.classList.toggle('is-compact',room<490);
+  root.classList.toggle('is-short',room<340);
+  root.classList.toggle('is-tiny',room<175);
+  root.classList.toggle('is-cramped',room<230);
   root.style.setProperty('--uzc-vh',height.toFixed(2)+'px');
   root.style.setProperty('--uzc-vtop',top.toFixed(2)+'px');
   root.style.setProperty('--uzc-inset-t',chatSafeTop+'px');
-  if(root.classList.contains('is-thread')){const s=$c('uzcScroll');s.scrollTop=chatViewAnchor.bottom?s.scrollHeight:chatViewAnchor.top;}
+  if(root.classList.contains('is-thread')){const s=$c('uzcScroll');const field=document.activeElement;
+   if(typing&&s.contains(field)){
+    const region=field.closest('.poc1-counter-form')||field,box=s.getBoundingClientRect(),target=region.getBoundingClientRect();
+    if(target.top<box.top||target.bottom>box.bottom)s.scrollTop+=target.top-box.top-6;
+   }else s.scrollTop=chatViewAnchor.bottom?s.scrollHeight:chatViewAnchor.top;}
   chatViewSignature=signature;chatViewportApplying=false;
  }
  window.visualViewport?.addEventListener('resize',queueChatViewport,{passive:true});
@@ -30179,6 +30492,8 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
  window.addEventListener('orientationchange',()=>{chatViewWidth=-1;chatClosedHeight=0;settleChatViewport();},{passive:true});
  $c('uzcText').addEventListener('focus',()=>{captureChatAnchor();settleChatViewport();});
  $c('uzcText').addEventListener('blur',settleChatViewport);
+ $c('uzcScroll').addEventListener('focusin',settleChatViewport);
+ $c('uzcScroll').addEventListener('focusout',settleChatViewport);
  const markChatScroll=()=>{chatUserScrollUntil=Date.now()+700;chatAnchorLockedUntil=0;};
  for(const name of ['touchstart','touchmove','wheel','pointerdown'])$c('uzcScroll').addEventListener(name,markChatScroll,{passive:true});
  $c('uzcScroll').addEventListener('scroll',()=>{if(!chatViewportApplying&&performance.now()>=chatAnchorLockedUntil&&(Date.now()<chatUserScrollUntil||!chatEditable()))captureChatAnchor();},{passive:true});
@@ -30192,7 +30507,7 @@ if(/^\d{1,12}$/.test(param)){waitForTelegramIdentityV108(3500).then(async u=>{aw
   // Replace the visible first page, retaining only previously paginated older entries.
   const old=listed.filter(c=>Number(c.lastMessageId)<Number((d.chats||[]).at(-1)?.lastMessageId||0));const by=new Map(old.map(c=>[c.id,c]));for(const c of d.chats||[])by.set(c.id,c);
   const hadOlder=old.length>0;listed=d.nextCursor?[...by.values()]:(d.chats||[]);listCursor=(hadOlder&&d.nextCursor)?listCursor:d.nextCursor;renderListRows();if(!adminMode&&filter!=='hidden')badgeValue(d.unreadTotal||0);syncFailures=0;
- }catch{if(e===epoch)syncFailures++;}finally{if(e===epoch)listLoading=false;}}
+ }catch{if(e===epoch)syncFailures++;}finally{if(e===epoch){listLoading=false;if($c('uzcMore'))$c('uzcMore').disabled=false;}}}
  async function preparePhoto(file){
   let mime=file.type;if(!mime){const b=new Uint8Array(await file.slice(0,12).arrayBuffer());mime=b[0]===255&&b[1]===216?'image/jpeg':b[0]===137&&b[1]===80?'image/png':new TextDecoder().decode(b).startsWith('RIFF')?'image/webp':'';}
   if(!['image/jpeg','image/png','image/webp'].includes(mime))throw Object.assign(new Error('INVALID_PHOTO'),{code:'INVALID_PHOTO'});
@@ -34336,7 +34651,7 @@ function priceDropMarkup(r){
   (lowered?'<p class="sw-price-saving">'+t('На ','')+esc(money(before-price))+t(' дешевле',' arzonroq')+'</p>':'')+
   '<div class="sw-event-actions"><button type="button" class="sw-btn primary" data-product>'+t('Открыть товар','Mahsulotni ochish')+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div><p class="sw-event-date">'+esc(date)+'</p><p class="sw-error" data-product-error role="status"></p>';
 }
-function drawFeed(){const host=$('swBody');host.innerHTML='<p class="sw-note">'+t('Новые вещи и снижение цен. Ответы в этом чате не принимаются.','Yangi buyumlar va narx pasayishi. Bu chat javob qabul qilmaydi.')+'</p><p id="swFeedError" class="sw-error" role="status"></p>'+telegramPanel(feedTelegram);wireTelegramPanel(host);if(!events.length)host.innerHTML+='<div class="sw-card"><b>'+t('Здесь появятся новые вещи и скидки','Bu yerda yangi mahsulotlar va chegirmalar paydo bo‘ladi')+'</b><p class="sw-note">'+t('Сохраните вещь в избранное или подпишитесь на продавца.','Mahsulotni sevimlilarga qo‘shing yoki sotuvchiga obuna bo‘ling.')+'</p></div>';
+function drawFeed(){const host=$('swBody');host.innerHTML='<p class="sw-note">'+t('Новые вещи и снижение цен. Ответы в этом чате не принимаются.','Yangi buyumlar va narx pasayishi. Bu chat javob qabul qilmaydi.')+'</p><p id="swFeedError" class="sw-error" role="status"></p>'+telegramPanel(feedTelegram);if(!events.length)host.innerHTML+='<div class="sw-card"><b>'+t('Здесь появятся новые вещи и скидки','Bu yerda yangi mahsulotlar va chegirmalar paydo bo‘ladi')+'</b><p class="sw-note">'+t('Сохраните вещь в избранное или подпишитесь на продавца.','Mahsulotni sevimlilarga qo‘shing yoki sotuvchiga obuna bo‘ling.')+'</p></div>';wireTelegramPanel(host);
 for(const r of [...events].reverse()){
  const node=document.createElement('article');node.className='sw-card sw-event';node.dataset.kind=r.kind;
  if(r.kind==='discount'){node.classList.add('sw-price-drop');node.innerHTML=priceDropMarkup(r);}
@@ -35631,24 +35946,26 @@ $('stockSearch').addEventListener('input',()=>window.d26RenderStock());
   const title=e.stage==='counter'?t('Встречное предложение','Qarshi taklif'):e.source==='seller'?t('Предложение продавца','Sotuvchi taklifi'):t('Предложение цены','Narx taklifi');
   const reference=e.referenceAmount==null?'':(e.referenceKind==='offer'?t('Предложение покупателя — ','Xaridor taklifi — '):e.referenceKind==='agreed'?t('Предыдущая согласованная цена — ','Avvalgi kelishilgan narx — '):t('Цена объявления — ','E’lon narxi — '))+money(e.referenceAmount);
   const time=new Date(e.createdMs).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-  return `<article class="poc1-offer" data-journal-id="${e.messageId}" data-offer-id="${esc(e.offerId)}" data-source="${esc(e.source)}" data-message-id="${e.messageId}"><header>${svg('tag')}<b>${title}</b></header><strong>${esc(money(e.amount))}</strong>${reference?'<small>'+esc(reference)+'</small>':''}<p class="poc1-offer-status" data-state="${esc(e.state)}">${svg(e.state==='accepted'?'check':e.state==='pending'?'clock':'tag')}${esc(status(e))}</p>${can?`<div class="poc1-offer-actions"><button type="button" data-journal-action="accept" class="poc1-primary">${t('Принять','Qabul qilish')}</button><button type="button" data-journal-action="reject">${t('Отклонить','Rad etish')}</button>${counter?'<button type="button" data-journal-action="counter">'+t('Своя цена','O‘z narxi')+'</button>':''}</div>`:''}<div class="journal-counter" hidden><form class="poc1-counter-form"><label>${t('Своя цена, сум','O‘z narxingiz, so‘m')}<input type="number" name="amount" inputmode="numeric" min="1" max="1000000000" step="1" required></label><div><button type="submit" class="poc1-primary">${t('Отправить предложение','Taklif yuborish')}</button><button type="button" data-journal-cancel>${t('Отмена','Bekor qilish')}</button></div></form></div><p class="poc1-offer-error" role="status"></p><footer><time>${esc(time)}</time></footer></article>`;
+  return `<article class="poc1-offer" data-journal-id="${e.messageId}" data-offer-id="${esc(e.offerId)}" data-source="${esc(e.source)}" data-message-id="${e.messageId}"><header>${svg('tag')}<b>${title}</b></header><strong>${esc(money(e.amount))}</strong>${reference?'<small>'+esc(reference)+'</small>':''}<p class="poc1-offer-status" data-state="${esc(e.state)}">${svg(e.state==='accepted'?'check':e.state==='pending'?'clock':'tag')}${esc(c.status!=='open'&&e.state==='pending'?t('Переписка закрыта','Suhbat yopildi'):status(e))}</p>${can?`<div class="poc1-offer-actions"><button type="button" data-journal-action="accept" class="poc1-primary">${t('Принять','Qabul qilish')}</button><button type="button" data-journal-action="reject">${t('Отклонить','Rad etish')}</button>${counter?'<button type="button" data-journal-action="counter">'+t('Своя цена','O‘z narxi')+'</button>':''}</div>`:''}<div class="journal-counter" hidden><form class="poc1-counter-form"><label>${t('Своя цена, сум','O‘z narxingiz, so‘m')}<input type="number" name="amount" inputmode="numeric" min="1" max="1000000000" step="1" required></label><div><button type="submit" class="poc1-primary">${t('Отправить предложение','Taklif yuborish')}</button><button type="button" data-journal-cancel>${t('Отмена','Bekor qilish')}</button></div></form></div><p class="poc1-offer-error" role="status"></p><footer><time>${esc(time)}</time></footer></article>`;
  }
  async function api(path,body){const response=await fetch(MARKETPLACE_API+path,{method:'POST',headers:{'Content-Type':'application/json','X-Telegram-Init-Data':currentTelegramInitDataV108()},body:JSON.stringify(body)});let d;try{d=await response.json();}catch{throw new Error(t('Не удалось получить ответ. Обновите чат.','Javob olinmadi. Chatni yangilang.'));}if(!response.ok||d.ok===false)throw Object.assign(new Error(d.error||'REQUEST_FAILED'),{code:d.error});return d;}
  function wire(root,c,refresh){
   const events=new Map((c.priceEvents||[]).map(e=>[Number(e.messageId),e]));
   root.querySelectorAll('[data-journal-id]').forEach(box=>{
    const e=events.get(Number(box.dataset.journalId));if(!e)return;
-   const key=e.source+':'+e.offerId,note=box.querySelector('.poc1-offer-error'),counter=box.querySelector('.journal-counter'),input=counter.querySelector('input');
+   const key=JSON.stringify([c.id,e.source,e.offerId,e.messageId,e.revision]),canCounter=active(e,c)&&e.source==='buyer'&&e.stage==='initial',note=box.querySelector('.poc1-offer-error'),counter=box.querySelector('.journal-counter'),input=counter.querySelector('input');
+   box.dataset.counterKey=key;
+   if(!canCounter){drafts.delete(key);counter.hidden=true;input.value='';}
    const run=async(action,amount)=>{
-    if(busy.has(key))return;busy.add(key);box.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+    if(!box.isConnected||!active(e,c)||busy.has(key)||action==='counter'&&!canCounter)return;busy.add(key);box.querySelectorAll('button,input').forEach(x=>x.disabled=true);
     try{await api(e.source==='seller'?'/chats/'+c.id+'/seller-offers/'+e.offerId:'/price-offers/'+e.offerId+'/respond',{action,revision:e.revision,...(amount?{amount}:{})});drafts.delete(key);busy.delete(key);await refresh();}
     catch(error){busy.delete(key);note.textContent=({OFFER_STATE_CHANGED:t('Статус уже изменился. Обновите чат.','Holat o‘zgardi. Chatni yangilang.'),AGREED_PRICE_LOCKED:t('Цена уже зафиксирована в сделке.','Narx bitimda qayd etilgan.'),CHAT_CLOSED:t('Чат закрыт. История доступна для просмотра.','Chat yopilgan. Tarixni ko‘rish mumkin.')})[error.code]||t('Не удалось выполнить действие. Повторите попытку.','Amal bajarilmadi. Qayta urinib ko‘ring.');await refresh();}
-    finally{busy.delete(key);box.querySelectorAll('button,input').forEach(x=>x.disabled=false);}
+    finally{busy.delete(key);for(const b of root.querySelectorAll('[data-journal-id]'))if(b.dataset.counterKey===key)b.querySelectorAll('button,input').forEach(x=>x.disabled=false);}
    };
-   box.querySelectorAll('[data-journal-action]').forEach(b=>b.onclick=()=>{if(b.dataset.journalAction==='counter'){counter.hidden=false;input.value=drafts.get(key)||'';input.focus();}else run(b.dataset.journalAction);});
-   counter.querySelector('form').onsubmit=ev=>{ev.preventDefault();const amount=Number(input.value);if(Number.isSafeInteger(amount)&&amount>=1&&amount<=1000000000){drafts.set(key,input.value);run('counter',amount);}};
-   input.oninput=()=>drafts.set(key,input.value);counter.querySelector('[data-journal-cancel]').onclick=()=>{counter.hidden=true;drafts.delete(key);};
-   if(drafts.has(key)){counter.hidden=false;input.value=drafts.get(key);}
+   box.querySelectorAll('[data-journal-action]').forEach(b=>b.onclick=()=>{if(b.dataset.journalAction==='counter'){if(!canCounter)return;counter.hidden=false;input.value=drafts.get(key)||'';drafts.set(key,input.value);input.focus();}else run(b.dataset.journalAction);});
+   counter.querySelector('form').onsubmit=ev=>{ev.preventDefault();if(!canCounter||counter.hidden||!box.isConnected)return;const amount=Number(input.value);if(Number.isSafeInteger(amount)&&amount>=1&&amount<=1000000000){drafts.set(key,input.value);run('counter',amount);}};
+   input.oninput=()=>{if(canCounter)drafts.set(key,input.value);};counter.querySelector('[data-journal-cancel]').onclick=()=>{counter.hidden=true;drafts.delete(key);};
+   if(canCounter&&drafts.has(key)&&document.activeElement!==input){counter.hidden=false;input.value=drafts.get(key);}
    if(busy.has(key))box.querySelectorAll('button,input').forEach(x=>x.disabled=true);
   });
  }
