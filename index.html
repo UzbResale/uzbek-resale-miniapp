@@ -499,7 +499,7 @@ body:has(#sr110Panel:not([hidden])>[data-sr113-viewer]) #uzrMainNav25{visibility
 .fs8-page .fs8-dock::after{content:""!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;height:calc(var(--uzr-dock,86px) + 4px)!important;background:white!important;pointer-events:none!important}
 
 }</style>
-<meta name="uzbek-store-build" content="156"><meta name="uzbek-resale-build" content="2.1-20261217-r7"><meta name="uzr-version" content="1.5-20261128-fs27"><meta name="uzr-maintenance-revision" content="2026-10-10.1"><script id="uzr-production-v110-config">
+<meta name="uzbek-store-build" content="156"><meta name="uzbek-resale-build" content="2.0"><meta name="uzbek-docs-version" content="2.1-20261217-r7"><meta name="uzr-version" content="2.0"><meta name="uzr-maintenance-revision" content="2026-12-18.2.0"><script id="uzr-production-v110-config">
 window.UZR_CONFIG_V110={environment:"production",apiBase:"https://uzbek-resale-orders.amegakid.workers.dev"};
 window.uzrApiBaseV110=function(){return String(window.UZR_CONFIG_V110.apiBase).replace(/\/$/,"")};
 </script><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>UZBEK</title><!-- v109 STOCK DISPLAY FIX: v108 + official stock quantity shown for stock and China product detail --><link rel="preload" as="script" href="https://telegram.org/js/telegram-web-app.js"><script id="uzbek-v13-lucide-vendored">/**
@@ -817,6 +817,10 @@ async function check(manual=false){
    const data=await response.json();
    if(response.status===401){set('auth');return false;}
    if(response.ok&&data?.ok===true&&data.access?.version===77&&typeof data.access.allowed==='boolean'&&data.access.blocked===!data.access.allowed){
+    if(data.access.allowed&&data.service?.ok===true&&typeof data.service.maintenance==='boolean'&&typeof data.service.bypass==='boolean'){
+      window.__uzService162={at:Date.now(),status:data.service};
+      if(window.__uzViewReady162)applyMaintenanceState(data.service);
+    }
     feedback=data.access.blocked&&manual?ru('Блокировка ещё действует','Bloklash hali amal qilmoqda'):'';set(data.access.allowed?'allowed':'blocked',data.access);return data.access.allowed;
    }
    if(response.status===403&&data?.error==='AC_PLATFORM_BLOCKED'&&data.access?.blocked===true){set('blocked',data.access);return false;}
@@ -20909,7 +20913,7 @@ body.is-spinning144 #home #uzbPromo *::before{animation-play-state:paused!import
 <h2 data-no-i18n data-fs26-ru="Аккаунт" data-fs26-uz="Hisob" class="tg-settings-label-v13">Аккаунт</h2><div class="tg-settings-group-v13"><button class="v2-settings-row" type="button" onclick="UzrProfiles12.settings()"><span class="v2-tile-icon"><i data-lucide="user-round" aria-hidden="true"></i></span><span><b data-no-i18n data-fs26-ru="Редактировать профиль" data-fs26-uz="Profilni tahrirlash" >Редактировать профиль</b><small data-no-i18n data-fs26-ru="Город и описание" data-fs26-uz="Shahar va tavsif" >Город и описание</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button><button class="v2-settings-row" type="button" onclick="UzrProfiles12.collection()"><span class="v2-tile-icon"><i data-lucide="smile" aria-hidden="true"></i></span><span><b data-no-i18n data-fs26-ru="UZBEK Emoji" data-fs26-uz="UZBEK Emoji" >UZBEK Emoji</b><small data-no-i18n data-fs26-ru="Значок рядом с именем" data-fs26-uz="Ism yonidagi belgi" >Значок рядом с именем</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button></div>
 <h2 data-no-i18n data-fs26-ru="Уведомления" data-fs26-uz="Bildirishnomalar" class="tg-settings-label-v13">Уведомления</h2><div id="fv18-settings"></div>
 <h2 data-no-i18n data-fs26-ru="Помощь и правила" data-fs26-uz="Yordam va qoidalar" class="tg-settings-label-v13">Помощь и правила</h2><div class="tg-settings-group-v13"><button class="v2-settings-row" type="button" onclick="page('faq')"><span class="v2-tile-icon"><i data-lucide="circle-help" aria-hidden="true"></i></span><span><b data-no-i18n data-fs26-ru="FAQ и помощь" data-fs26-uz="Savol-javob va yordam" >FAQ и помощь</b></span><i data-lucide="chevron-right" aria-hidden="true"></i></button><button class="v2-settings-row" type="button" onclick="page('legalCenter')"><span class="v2-tile-icon"><i data-lucide="file-text" aria-hidden="true"></i></span><span><b data-no-i18n data-fs26-ru="Документы и безопасность" data-fs26-uz="Hujjatlar va xavfsizlik" >Документы и безопасность</b></span><i data-lucide="chevron-right" aria-hidden="true"></i></button></div>
-<p id="uzrSettingsRelease" data-no-i18n>Версия 2.1 · FS27</p></div></section>
+<p id="uzrSettingsRelease" data-no-i18n>Версия 2.0</p></div></section>
 
 <div class="uzr-settings-choice-overlay-v61" id="uzrSettingsChoiceOverlayV61" hidden onclick="if(event.target===this)closeUzrSettingsChoiceV61()">
   <div class="uzr-settings-choice-sheet-v61" role="dialog" aria-modal="true" aria-labelledby="uzrSettingsChoiceTitleV61">
@@ -21201,9 +21205,9 @@ body.is-spinning144 #home #uzbPromo *::before{animation-play-state:paused!import
     </div>
 
     <button class="china-v32-official" type="button" onclick="openOfficialStore()">
-      <span class="china-v32-logo"><img id="chinaOfficialLogoV32" alt="&#1059;&#1079;&#1073;&#1077;&#1082;&#1089;&#1082;&#1080;&#1081; &#1056;&#1077;&#1089;&#1077;&#1081;&#1083;"></span>
+      <span class="china-v32-logo"><img id="chinaOfficialLogoV32" alt="UZBEK"></span>
       <span class="china-v32-official-copy">
-        <span class="china-v32-name-row"><b>&#1059;&#1079;&#1073;&#1077;&#1082;&#1089;&#1082;&#1080;&#1081; &#1056;&#1077;&#1089;&#1077;&#1081;&#1083;</b><span class="china-v32-verified" aria-label="&#1055;&#1088;&#1086;&#1074;&#1077;&#1088;&#1077;&#1085;&#1085;&#1099;&#1081; &#1087;&#1088;&#1086;&#1092;&#1080;&#1083;&#1100;"></span></span>
+        <span class="china-v32-name-row"><b>UZBEK</b><span class="china-v32-verified" aria-label="&#1055;&#1088;&#1086;&#1074;&#1077;&#1088;&#1077;&#1085;&#1085;&#1099;&#1081; &#1087;&#1088;&#1086;&#1092;&#1080;&#1083;&#1100;"></span></span>
         <small>&#1054;&#1092;&#1080;&#1094;&#1080;&#1072;&#1083;&#1100;&#1085;&#1099;&#1081; &#1087;&#1088;&#1086;&#1092;&#1080;&#1083;&#1100; &#183; &#1058;&#1072;&#1096;&#1082;&#1077;&#1085;&#1090;</small>
         <em>&#1054;&#1090;&#1082;&#1088;&#1099;&#1090;&#1100; &#1087;&#1088;&#1086;&#1092;&#1080;&#1083;&#1100;</em>
       </span>
@@ -21559,7 +21563,7 @@ body.is-spinning144 #home #uzbPromo *::before{animation-play-state:paused!import
 </div>
 <div class="overlay" id="checkoutView"><div class="inner checkout-premium-inner checkout-v41-inner">
 <div class="checkout-v41-topbar checkout-v43-topbar">
-<button class="back checkout-premium-back uzr-back-v69" id="checkoutBack" type="button" aria-label="&#1053;&#1072;&#1079;&#1072;&#1076;"><i data-lucide="chevron-left"></i></button><div class="sr121-heading" data-no-i18n><span>UZBEK RE&#8217;SALE</span><h1 data-sr121-top-title>&#1054;&#1092;&#1086;&#1088;&#1084;&#1083;&#1077;&#1085;&#1080;&#1077; &#1079;&#1072;&#1082;&#1072;&#1079;&#1072;</h1></div>
+<button class="back checkout-premium-back uzr-back-v69" id="checkoutBack" type="button" aria-label="&#1053;&#1072;&#1079;&#1072;&#1076;"><i data-lucide="chevron-left"></i></button><div class="sr121-heading" data-no-i18n><span>UZBEK</span><h1 data-sr121-top-title>&#1054;&#1092;&#1086;&#1088;&#1084;&#1083;&#1077;&#1085;&#1080;&#1077; &#1079;&#1072;&#1082;&#1072;&#1079;&#1072;</h1></div>
 </div>
 <div id="orderForm">
 
@@ -26596,7 +26600,15 @@ async function runInitialRequestV175(run,timeout){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
   try{return await run({signal:controller.signal});}finally{clearTimeout(timer);}
 }
-runInitialRequestV175(checkServiceStatus,3500).then(state=>{
+window.__uzViewReady162=true;
+async function startService162(){
+  const gate=window.UzrAccess77;
+  if(gate&&!await gate.ensure())throw Error('ACCESS_NOT_READY');
+  const first=window.__uzService162;
+  if(first&&Date.now()-first.at<10000)return applyMaintenanceState(first.status);
+  return runInitialRequestV175(checkServiceStatus,8000);
+}
+startService162().then(state=>{
   if(!state.maintenance||state.bypass){
     runInitialRequestV175(loadMarketplaceCatalog,10000).catch(()=>{}).finally(()=>window.uzrFinishStartup?.());
     return;
@@ -27475,7 +27487,7 @@ const LEGAL_V102_TEXT=Object.freeze({
   })
 });
 
-const UZR_PUBLIC_RELEASE="2.1";
+const UZR_PUBLIC_RELEASE="2.0", UZR_LEGAL_EDITION_162="2.1";
 window.UZR_PUBLIC_RELEASE=UZR_PUBLIC_RELEASE;
 const UZR_LEGAL_V110_VERSIONS=Object.freeze({terms:UZR_CONSENT_TERMS_VERSION_V58,privacy:UZR_CONSENT_PRIVACY_VERSION_V58,offer:"2.1-20261217-r7"});
 // Start the signed read during parsing. Only the consent controller may unlock.
@@ -27487,7 +27499,7 @@ let initial145=(()=>{
 })();
 function legalTextV102(){
   const locale=currentLegalLocaleV102(),uz=locale==="uz",docs=legalDocsV102();
-  const edition=uz?`${UZR_PUBLIC_RELEASE}-tahrir`:`Редакция ${UZR_PUBLIC_RELEASE}`;
+  const edition=uz?`${UZR_LEGAL_EDITION_162}-tahrir`:`Редакция ${UZR_LEGAL_EDITION_162}`;
   const meta=kind=>`${edition} · ${docs[kind].length} ${uz?"bo‘lim":"разделов"}`;
   return {...LEGAL_V102_TEXT[locale],edition,termsMeta:meta("terms"),privacyMeta:meta("privacy"),offerMeta:meta("offer"),
     accepted:uz?"Tahrir sanasi: 17.12.2026":"Дата редакции: 17.12.2026",acceptedPill:"17.12.2026",
@@ -27495,7 +27507,7 @@ function legalTextV102(){
 }
 legalDocConfigV53=function(){
   const t=legalTextV102(),kind=legalV53Kind;
-  return {title:t[kind+"Title"],meta:t[kind+"Meta"],hero:t[kind+"Hero"],version:UZR_PUBLIC_RELEASE,accepted:t.accepted,acceptedPill:t.acceptedPill};
+  return {title:t[kind+"Title"],meta:t[kind+"Meta"],hero:t[kind+"Hero"],version:UZR_LEGAL_EDITION_162,accepted:t.accepted,acceptedPill:t.acceptedPill};
 };
 
 renderLegalDocV53=function(){
@@ -27565,7 +27577,7 @@ function applyLegalChromeV102(){
   }
   const badge=document.getElementById("profileRelease152");if(badge)badge.textContent=UZR_PUBLIC_RELEASE;
   const release=document.getElementById("uzrSettingsRelease");
-  if(release)release.textContent=locale==="uz"?`Ilova versiyasi: ${UZR_PUBLIC_RELEASE} · FS27`:`Версия ${UZR_PUBLIC_RELEASE} · FS27`;
+  if(release)release.textContent=locale==="uz"?`Ilova versiyasi: ${UZR_PUBLIC_RELEASE}`:`Версия ${UZR_PUBLIC_RELEASE}`;
   const center=document.getElementById("legalCenter");
   if(center){
     const head=center.querySelector(".legal-v53-head"); if(head){const h=head.querySelector("h1"),p=head.querySelector("p");if(h)h.textContent=t.centerTitle;if(p)p.textContent=t.centerSub;}
@@ -29370,8 +29382,8 @@ window.UzrRArchiveV11=(()=>{
   document.addEventListener('uzr:languagechange',()=>{renderHome();if(modalOpen)refreshPanel()});
   window.UzrHome120=Object.freeze({render:renderHome,openFilters:openPanel,closeFilters:closePanel,setQuery,legacyRoute,showResale,showSale:()=>showResale(true),
     // A read-only diagnostic surface: no credentials, writes, or production test records.
-    snapshot:()=>({revision:'home-2026-10-10.2',filters:{...state},query,count:result().length,visibleIds:result().map(p=>p.id),filterOpen:modalOpen})});
-  window.UZR_HOME_BUILD='UZR_V1_2_HOME_2026_10_10_2';
+    snapshot:()=>({revision:'home-2026-12-18.2.0',filters:{...state},query,count:result().length,visibleIds:result().map(p=>p.id),filterOpen:modalOpen})});
+  window.UZR_HOME_BUILD='UZR_V2_0_HOME_2026_12_18';
   syncLegacy();renderHome();
 })();
 
@@ -29680,7 +29692,7 @@ renderContactRequestsV49=renderRequests;
 window.UzrResale120=Object.freeze({open:openProduct,closeProduct,openDeal,closeDeal,listingFiles:()=>files.slice(),clearPhotos,refreshPhotos:renderPhotos,
  listingFields:()=>({model:$r('sellModelV12')?.value.trim()||'',color:$r('sellColorV12')?.value.trim()||''}),
  resetFields:()=>{if($r('sellModelV12'))$r('sellModelV12').value='';if($r('sellColorV12'))$r('sellColorV12').value='';clearPhotos()},
- snapshot:()=>({revision:'2026-10-10.resale.1',productOpen:!product.hidden,productId:current?.listingId||null,photoIndex:picIndex,photoCount:pics.length,dealOpen:!deal.hidden,dealId,listingPhotoCount:files.length})});
+ snapshot:()=>({revision:'2026-12-18.resale.2.0',productOpen:!product.hidden,productId:current?.listingId||null,photoIndex:picIndex,photoCount:pics.length,dealOpen:!deal.hidden,dealId,listingPhotoCount:files.length})});
 addFormFields();refreshFormLabels();
 document.addEventListener('uzr:languagechange',()=>{refreshFormLabels();if(current){const p=current,i=picIndex;renderProduct(p,i);renderReputation(currentReputation)}if(dealId)openDeal(dealId,dealAdmin)});
 const maintenance=$r('maintenanceView');if(maintenance)new MutationObserver(()=>{if(!maintenance.hidden){closeDeal();closeProduct()}}).observe(maintenance,{attributes:true,attributeFilter:['hidden']});
@@ -30695,7 +30707,7 @@ $p('uzpAdminLookup').onsubmit=e=>{e.preventDefault();const id=$p('uzpAdminId').v
 </script>
 <!-- Admin Control 1.0.0: isolated, signed Mini App administration. No demo data. -->
 
-<section id="ac13Panel" class="page" aria-label="&#1040;&#1076;&#1084;&#1080;&#1085;&#1080;&#1089;&#1090;&#1088;&#1072;&#1090;&#1080;&#1074;&#1085;&#1072;&#1103; &#1087;&#1072;&#1085;&#1077;&#1083;&#1100;"><div class="ac-shell"><div class="ac-header"><button class="ac-iconbtn" data-ac="back" aria-label="&#1053;&#1072;&#1079;&#1072;&#1076;"></button><div class="ac-brand"><strong>UZBEK RE&#8217;SALE</strong><span id="ac13Role">ADMIN CONTROL</span><small id="ac13ClientBuildTag" style="display:block;color:#777;font-size:9px;line-height:1.35;letter-spacing:.025em;margin-top:2px" aria-label="&#1042;&#1077;&#1088;&#1089;&#1080;&#1103; &#1080;&#1085;&#1090;&#1077;&#1088;&#1092;&#1077;&#1081;&#1089;&#1072; &#1072;&#1076;&#1084;&#1080;&#1085;&#1082;&#1080;">UI 101 · Admin76</small></div><button class="ac-iconbtn" data-ac="refresh" aria-label="&#1054;&#1073;&#1085;&#1086;&#1074;&#1080;&#1090;&#1100;"></button></div><main id="ac13Main" class="ac-main"></main><div class="ac-dock" id="ac13Dock" aria-label="&#1056;&#1072;&#1079;&#1076;&#1077;&#1083;&#1099; &#1072;&#1076;&#1084;&#1080;&#1085;&#1082;&#1080;"></div></div></section>
+<section id="ac13Panel" class="page" aria-label="&#1040;&#1076;&#1084;&#1080;&#1085;&#1080;&#1089;&#1090;&#1088;&#1072;&#1090;&#1080;&#1074;&#1085;&#1072;&#1103; &#1087;&#1072;&#1085;&#1077;&#1083;&#1100;"><div class="ac-shell"><div class="ac-header"><button class="ac-iconbtn" data-ac="back" aria-label="&#1053;&#1072;&#1079;&#1072;&#1076;"></button><div class="ac-brand"><strong>UZBEK</strong><span id="ac13Role">ADMIN CONTROL</span><small id="ac13ClientBuildTag" style="display:block;color:#777;font-size:9px;line-height:1.35;letter-spacing:.025em;margin-top:2px" aria-label="&#1042;&#1077;&#1088;&#1089;&#1080;&#1103; &#1080;&#1085;&#1090;&#1077;&#1088;&#1092;&#1077;&#1081;&#1089;&#1072; &#1072;&#1076;&#1084;&#1080;&#1085;&#1082;&#1080;">UI 101 · Admin76</small></div><button class="ac-iconbtn" data-ac="refresh" aria-label="&#1054;&#1073;&#1085;&#1086;&#1074;&#1080;&#1090;&#1100;"></button></div><main id="ac13Main" class="ac-main"></main><div class="ac-dock" id="ac13Dock" aria-label="&#1056;&#1072;&#1079;&#1076;&#1077;&#1083;&#1099; &#1072;&#1076;&#1084;&#1080;&#1085;&#1082;&#1080;"></div></div></section>
 <div id="ac13Sheets"></div><div id="ac13Toast" role="status" aria-live="polite" hidden></div>
 <style id="promo-admin-128">
 @layer uzrAdmin102 {
@@ -30992,7 +31004,7 @@ function releaseEditor96(){
  document.body.append(el);el.showModal();
  const x=id=>el.querySelector('#'+id),hide=(id,v)=>x(id).hidden=v,txt=(id,v)=>x(id).textContent=v;
  let mediaURL='',snapshot=null,busy=false,posts=[],historyOpen=false,rev=0,timer,loaded=false;
- const paths={PREVIEW_EXPIRED:'Предпросмотр устарел. Отправь себе новый пример.',BAD_MEDIA:'Проверь формат и размер файла.',BAD_BUTTON:'Проверь названия кнопок и ссылки HTTPS.',PREVIEW_FAILED:'Telegram не принял пост. Открой личный чат с ботом и проверь файл.',ALREADY_SENT:'Пост уже запущен. Обнови статистику.',OWNER_REQUIRED:'Доступ только владельцу.'};
+ const paths={MAINTENANCE:'Рассылка доступна после техперерыва. Сейчас можно отправить пример себе.',PREVIEW_EXPIRED:'Предпросмотр устарел. Отправь себе новый пример.',BAD_MEDIA:'Проверь формат и размер файла.',BAD_BUTTON:'Проверь названия кнопок и ссылки HTTPS.',PREVIEW_FAILED:'Telegram не принял пост. Открой личный чат с ботом и проверь файл.',ALREADY_SENT:'Пост уже запущен. Обнови статистику.',OWNER_REQUIRED:'Доступ только владельцу.'};
  el.onclose=()=>{clearTimeout(timer);if(mediaURL)URL.revokeObjectURL(mediaURL);el.remove()};
  x('rx').onclick=()=>el.close();
  const links=()=>Array.from(x('links').children,row=>({text:row.children[0].value.trim(),url:row.children[1].value.trim()}));
